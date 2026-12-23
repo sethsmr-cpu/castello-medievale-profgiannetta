@@ -1,0 +1,3016 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>IL CASTELLO MEDIEVALE – LA GRANDE AVVENTURA FEUDALE</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* IMPOSTAZIONI OBBLIGATORIE DI ACCESSIBILITÀ */
+        * {
+            font-family: Verdana, Geneva, Tahoma, sans-serif !important;
+            text-transform: uppercase !important;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-main: #f7f1e3;
+            --bg-card: #ffffff;
+            --bg-header: #4a3525;
+            --text-main: #1e140c;
+            --text-muted: #574130;
+            --text-header: #fff8e7;
+            --accent-gold: #c88d1e;
+            --accent-gold-hover: #a87312;
+            --accent-red: #8e2424;
+            --accent-green: #246b38;
+            --accent-border: #d1b894;
+            --shadow: 0 6px 18px rgba(40, 25, 10, 0.14);
+        }
+
+        /* TEMA SCURO MEDIEVALE (NO BLU, TONI PIETRA, LEGNO E ORO) */
+        body.dark-theme {
+            --bg-main: #1c1613;
+            --bg-card: #2a211d;
+            --bg-header: #120e0b;
+            --text-main: #f5ebd6;
+            --text-muted: #cbb89d;
+            --text-header: #f5c96b;
+            --accent-gold: #d9a036;
+            --accent-gold-hover: #f0b84d;
+            --accent-red: #b83b3b;
+            --accent-green: #388e50;
+            --accent-border: #594433;
+            --shadow: 0 6px 20px rgba(0, 0, 0, 0.55);
+        }
+
+        html, body {
+            overflow-x: hidden;
+            max-width: 100vw;
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+            font-size: 17px;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        /* STILE VIDEOGIOCO D'AVVENTURA IMMERSIVO */
+        .game-hero-stage {
+            position: relative;
+            width: 100%;
+            min-height: 76vh;
+            border-radius: 22px;
+            overflow: hidden;
+            border: 4px solid var(--accent-gold);
+            box-shadow: 0 18px 45px rgba(0, 0, 0, 0.55), inset 0 0 80px rgba(0, 0, 0, 0.4);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            margin-bottom: 1.75rem;
+            background-color: #1c140e;
+        }
+
+        .game-hero-bg {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            animation: heroSlowZoom 22s ease-in-out infinite alternate;
+        }
+
+        @keyframes heroSlowZoom {
+            from { transform: scale(1); }
+            to { transform: scale(1.07); }
+        }
+
+        .game-hero-overlay {
+            position: relative;
+            z-index: 2;
+            background: linear-gradient(180deg, rgba(18, 12, 8, 0.08) 0%, rgba(18, 12, 8, 0.78) 45%, rgba(18, 12, 8, 0.94) 100%);
+            padding: 2rem 1.5rem 1.75rem 1.5rem;
+            color: #fff8e7;
+            text-align: center;
+        }
+
+        .game-scene-frame {
+            position: relative;
+            width: 100%;
+            border-radius: 18px;
+            overflow: hidden;
+            border: 4px solid var(--accent-gold);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.42);
+            background-color: #1c140e;
+            margin-bottom: 1.25rem;
+        }
+
+        .game-scene-frame img {
+            width: 100%;
+            height: auto;
+            display: block;
+            object-fit: cover;
+        }
+
+        .game-hud-bar {
+            background: linear-gradient(180deg, rgba(42, 30, 20, 0.95) 0%, rgba(24, 17, 11, 0.98) 100%);
+            border: 3px solid var(--accent-gold);
+            border-radius: 16px;
+            padding: 0.9rem 1.2rem;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+            color: #fff8e7;
+        }
+
+        .missing-asset-box {
+            padding: 1.5rem;
+            text-align: center;
+            color: #fff8e7;
+            background: #3a231c;
+            border: 3px dashed #d9a036;
+            border-radius: 14px;
+            font-weight: bold;
+        }
+
+        .medieval-card {
+            background-color: var(--bg-card);
+            border: 3px solid var(--accent-border);
+            border-radius: 18px;
+            box-shadow: 0 10px 26px rgba(25, 15, 5, 0.22);
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .btn-medieval {
+            background: linear-gradient(180deg, #d9a036 0%, #a87312 100%);
+            color: #1e140c !important;
+            border: 3px solid #6b4706;
+            border-radius: 12px;
+            padding: 0.9rem 1.4rem;
+            font-weight: bold;
+            font-size: 1.05rem;
+            cursor: pointer;
+            box-shadow: 0 4px 0 #573804;
+            transition: transform 0.1s, box-shadow 0.1s, filter 0.2s;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            text-align: center;
+            touch-action: manipulation;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+
+        .btn-medieval:hover:not(:disabled) {
+            filter: brightness(1.08);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 0 #573804;
+        }
+
+        .btn-medieval:active:not(:disabled) {
+            transform: translateY(2px);
+            box-shadow: 0 2px 0 #573804;
+        }
+
+        .btn-medieval:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .btn-secondary {
+            background: var(--bg-card);
+            color: var(--text-main) !important;
+            border: 3px solid var(--accent-border);
+            border-radius: 12px;
+            padding: 0.8rem 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 3px 0 var(--accent-border);
+            transition: all 0.2s;
+            touch-action: manipulation;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--accent-gold);
+            background-color: rgba(200, 141, 30, 0.12);
+        }
+
+        .btn-danger {
+            background: linear-gradient(180deg, #b83b3b 0%, #8e2424 100%);
+            color: #ffffff !important;
+            border: 3px solid #5c1414;
+            border-radius: 12px;
+            padding: 0.8rem 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            touch-action: manipulation;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+
+        .keyword-badge {
+            display: inline-block;
+            background-color: rgba(200, 141, 30, 0.22);
+            border: 2px solid var(--accent-gold);
+            color: var(--text-main);
+            font-weight: bold;
+            padding: 0.15rem 0.55rem;
+            border-radius: 8px;
+            margin: 0.15rem;
+        }
+
+        /* ANIMAZIONI */
+        @keyframes fadeInSlide {
+            from { opacity: 0; transform: translateY(14px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes pulseGlow {
+            0%, 100% { transform: scale(1); filter: drop-shadow(0 0 4px rgba(217,160,54,0.4)); }
+            50% { transform: scale(1.06); filter: drop-shadow(0 0 12px rgba(217,160,54,0.8)); }
+        }
+
+        @keyframes torchFlicker {
+            0%, 100% { opacity: 1; transform: scaleY(1); }
+            50% { opacity: 0.8; transform: scaleY(1.12); }
+        }
+
+        .animate-enter {
+            animation: fadeInSlide 0.35s ease-out forwards;
+        }
+
+        .seal-glow {
+            animation: pulseGlow 2.2s infinite ease-in-out;
+        }
+
+        .torch {
+            display: inline-block;
+            animation: torchFlicker 0.9s infinite alternate;
+        }
+
+        /* TAB NAVIGAZIONE INTERNA MISSIONE */
+        .tab-btn {
+            padding: 0.75rem 1rem;
+            border-radius: 10px;
+            border: 3px solid var(--accent-border);
+            font-weight: bold;
+            cursor: pointer;
+            background-color: var(--bg-card);
+            color: var(--text-main);
+            flex: 1 1 auto;
+            min-width: 130px;
+            text-align: center;
+            transition: all 0.2s;
+        }
+
+        .tab-btn.active {
+            background-color: var(--accent-gold);
+            color: #1e140c;
+            border-color: #6b4706;
+            box-shadow: 0 4px 0 #573804;
+        }
+
+        /* HOTSPOT MAPPA E CASTELLO */
+        .hotspot-btn {
+            background-color: rgba(200, 141, 30, 0.95);
+            color: #1e140c;
+            border: 3px solid #ffffff;
+            border-radius: 9999px;
+            padding: 0.4rem 0.85rem;
+            font-weight: bold;
+            font-size: 0.9rem;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.4);
+            transition: transform 0.2s;
+        }
+
+        .hotspot-btn:hover, .hotspot-btn.selected {
+            transform: scale(1.12);
+            background-color: #ffffff;
+            border-color: #a87312;
+        }
+
+        /* CANVAS ARCADE RESPONSIVO */
+        #arcadeCanvas {
+            width: 100%;
+            height: auto;
+            aspect-ratio: 960 / 410;
+            max-height: 62vh;
+            border-radius: 14px;
+            border: 4px solid #6b4706;
+            background: linear-gradient(180deg, #2b1d16 0%, #5c3a21 55%, #2f1f14 100%);
+            display: block;
+            touch-action: none;
+            user-select: none;
+            -webkit-user-select: none;
+            -webkit-touch-callout: none;
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+        }
+
+        .touch-pad-btn {
+            min-width: 68px;
+            min-height: 58px;
+            touch-action: none;
+            user-select: none;
+            -webkit-user-select: none;
+            -webkit-touch-callout: none;
+        }
+
+        /* PULSANTE ARMA ATTIVA */
+        .weapon-btn {
+            border: 3px solid var(--accent-border);
+            background: var(--bg-card);
+            color: var(--text-main);
+            border-radius: 10px;
+            padding: 0.55rem 0.9rem;
+            font-weight: bold;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: all 0.15s;
+            touch-action: manipulation;
+        }
+        .weapon-btn.active {
+            background: linear-gradient(180deg, #f0bc4d 0%, #c88d1e 100%);
+            color: #1e140c;
+            border-color: #6b4706;
+            box-shadow: 0 3px 0 #573804;
+        }
+        .weapon-btn:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
+        }
+
+        /* FEEDBACK */
+        .feedback-ok {
+            background-color: rgba(36, 107, 56, 0.16);
+            border: 3px solid var(--accent-green);
+            color: var(--text-main);
+            border-radius: 12px;
+            padding: 1rem;
+            margin-top: 1rem;
+        }
+
+        .feedback-err {
+            background-color: rgba(142, 36, 36, 0.16);
+            border: 3px solid var(--accent-red);
+            color: var(--text-main);
+            border-radius: 12px;
+            padding: 1rem;
+            margin-top: 1rem;
+        }
+
+        /* AREA STAMPA A4 DEDICATA */
+        #print-area {
+            display: none;
+        }
+
+        @media print {
+            body * {
+                visibility: hidden;
+            }
+            #print-area, #print-area * {
+                visibility: visible;
+            }
+            #print-area {
+                display: block !important;
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 100%;
+                background: #ffffff !important;
+                color: #000000 !important;
+                padding: 20px;
+                font-size: 13pt;
+                line-height: 1.5;
+            }
+            .no-print {
+                display: none !important;
+            }
+            .print-box {
+                border: 2px solid #000;
+                padding: 12px;
+                margin-bottom: 14px;
+                page-break-inside: avoid;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- INTESTAZIONE FISSA ACCESSIBILE -->
+    <header class="no-print sticky top-0 z-40 shadow-lg" style="background-color: var(--bg-header); color: var(--text-header); border-bottom: 4px solid var(--accent-gold);">
+        <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-3 cursor-pointer" onclick="app.showHome()">
+                <span class="text-3xl">🏰</span>
+                <div>
+                    <h1 class="text-lg sm:text-xl font-bold leading-tight">IL CASTELLO MEDIEVALE</h1>
+                    <p class="text-xs sm:text-sm opacity-90">LA GRANDE AVVENTURA FEUDALE</p>
+                </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2">
+                <button id="btn-home" onclick="app.showHome()" class="btn-secondary text-sm px-3 py-2" title="TORNA ALLA MAPPA">
+                    🗺️ MAPPA
+                </button>
+                <button id="btn-audio" onclick="app.toggleAudio()" class="btn-secondary text-sm px-3 py-2" title="ATTIVA O DISATTIVA SUONI">
+                    🔊 AUDIO: ON
+                </button>
+                <button id="btn-theme" onclick="app.toggleTheme()" class="btn-secondary text-sm px-3 py-2" title="CAMBIA TEMA">
+                    🌙 TEMA SCURO
+                </button>
+                <button onclick="app.printFinalSummary()" class="btn-secondary text-sm px-3 py-2" title="STAMPA RIEPILOGO">
+                    🖨️ RIEPILOGO
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- CONTENITORE PRINCIPALE -->
+    <main id="app-root" class="no-print max-w-6xl mx-auto px-3 sm:px-4 py-4 sm:py-6"></main>
+
+    <!-- MODALE PERSONALIZZATA (NO ALERT / NO CONFIRM) -->
+    <div id="custom-modal" class="no-print fixed inset-0 z-50 hidden items-center justify-center bg-black bg-opacity-70 p-4">
+        <div class="medieval-card max-w-lg w-full text-center animate-enter">
+            <div id="modal-icon" class="text-5xl mb-3">🏆</div>
+            <h2 id="modal-title" class="text-2xl font-bold mb-3">TITOLO</h2>
+            <p id="modal-body" class="mb-6 text-lg"></p>
+            <div id="modal-actions" class="flex flex-wrap justify-center gap-3"></div>
+        </div>
+    </div>
+
+    <!-- AREA DI STAMPA A4 -->
+    <div id="print-area"></div>
+
+    <script>
+        /* =====================================================================
+           1. MOTORE AUDIO INTERNO (WEB AUDIO API - NESSUN FILE ESTERNO)
+           ===================================================================== */
+        const SoundFX = {
+            ctx: null,
+            enabled: true,
+            init() {
+                try {
+                    if (!this.ctx) {
+                        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                        if (AudioCtx) this.ctx = new AudioCtx();
+                    }
+                    if (this.ctx && this.ctx.state === 'suspended') {
+                        this.ctx.resume();
+                    }
+                } catch (e) {}
+            },
+            playTone(freq, type, duration, delay = 0, vol = 0.12) {
+                if (!this.enabled) return;
+                try {
+                    this.init();
+                    if (!this.ctx) return;
+                    const osc = this.ctx.createOscillator();
+                    const gain = this.ctx.createGain();
+                    osc.type = type;
+                    osc.frequency.setValueAtTime(freq, this.ctx.currentTime + delay);
+                    gain.gain.setValueAtTime(vol, this.ctx.currentTime + delay);
+                    gain.gain.exponentialRampToValueAtTime(0.001, this.ctx.currentTime + delay + duration);
+                    osc.connect(gain);
+                    gain.connect(this.ctx.destination);
+                    osc.start(this.ctx.currentTime + delay);
+                    osc.stop(this.ctx.currentTime + delay + duration);
+                } catch (e) {}
+            },
+            click() { this.playTone(520, 'triangle', 0.08, 0, 0.08); },
+            select() { this.playTone(660, 'sine', 0.1, 0, 0.08); },
+            correct() {
+                this.playTone(523.25, 'triangle', 0.15, 0, 0.12);
+                this.playTone(659.25, 'triangle', 0.15, 0.12, 0.12);
+                this.playTone(783.99, 'triangle', 0.25, 0.24, 0.14);
+            },
+            wrong() {
+                this.playTone(220, 'sawtooth', 0.2, 0, 0.09);
+                this.playTone(180, 'sawtooth', 0.28, 0.16, 0.09);
+            },
+            fanfare() {
+                this.playTone(523.25, 'triangle', 0.18, 0, 0.14);
+                this.playTone(659.25, 'triangle', 0.18, 0.15, 0.14);
+                this.playTone(783.99, 'triangle', 0.18, 0.30, 0.14);
+                this.playTone(1046.5, 'triangle', 0.45, 0.45, 0.16);
+            },
+            door() {
+                this.playTone(110, 'sawtooth', 0.45, 0, 0.08);
+            },
+            sword() {
+                this.playTone(880, 'sawtooth', 0.07, 0, 0.09);
+                this.playTone(420, 'triangle', 0.11, 0.04, 0.08);
+            },
+            fireball() {
+                this.playTone(165, 'sawtooth', 0.22, 0, 0.09);
+                this.playTone(115, 'square', 0.25, 0.06, 0.06);
+            },
+            powerup() {
+                this.playTone(440, 'sine', 0.12, 0, 0.12);
+                this.playTone(660, 'sine', 0.14, 0.09, 0.12);
+                this.playTone(880, 'triangle', 0.22, 0.18, 0.14);
+            }
+        };
+
+        /* =====================================================================
+           2. DATI DELLE 8 MISSIONI (CONTENUTI STORICI ACCURATI E ACCESSIBILI)
+           ===================================================================== */
+        const MISSIONS_DATA = [
+            {
+                id: 1,
+                title: "MISSIONE 1 – LA PORTA DEL CASTELLO",
+                subtitle: "INTRODUZIONE AL MEDIOEVO",
+                icon: "🏰",
+                reward: "CHIAVE DEL CASTELLO",
+                rewardIcon: "🔑",
+                illustrationTitle: "CASTELLO MEDIEVALE PRINCIPALE",
+                keywords: ["MEDIOEVO", "TERRA", "POTERE", "PROTEZIONE", "CASTELLO"],
+                discover: [
+                    "IL <span class='keyword-badge'>MEDIOEVO</span> È UN LUNGO PERIODO DELLA STORIA CHE DURA CIRCA MILLE ANNI.",
+                    "CONVENZIONALMENTE INIZIA NEL <strong>476</strong> (CADUTA DELL'IMPERO ROMANO D'OCCIDENTE) E TERMINA NEL <strong>1492</strong> (SCOPERTA DELL'AMERICA).",
+                    "IN QUESTO PERIODO LA <span class='keyword-badge'>TERRA</span> ERA LA RICCHEZZA PIÙ IMPORTANTE: CHI POSSEDEVA LA TERRA AVEVA <span class='keyword-badge'>POTERE</span>.",
+                    "PER OFFRIRE <span class='keyword-badge'>PROTEZIONE</span> ALLA POPOLAZIONE, I SIGNORI COSTRUIRONO I <span class='keyword-badge'>CASTELLI</span>, CENTRI DI DIFESA E DI COMANDO."
+                ],
+                observeDesc: "OSSERVA IL GRANDE CASTELLO: VEDI LE MURA ALTE, LE TORRI, IL PORTONE, IL PONTE LEVATOIO E LE BANDIERE DEL SIGNORE. PRIMA DI ENTRARE, ESPLORA LA MAPPA DELLE 8 AREE.",
+                practice: {
+                    type: "choice",
+                    question: "QUANDO INIZIA CONVENZIONALMENTE IL MEDIOEVO?",
+                    options: ["NEL 476", "NEL 1492", "NEL 2026"],
+                    answer: 0,
+                    hints: [
+                        "CONFRONTA LE DATE: È LA CADUTA DELL'IMPERO ROMANO D'OCCIDENTE.",
+                        "È L'ANNO PIÙ ANTICO TRA QUELLI PROPOSTI: 476."
+                    ],
+                    explain: "ESATTO! IL MEDIOEVO INIZIA CONVENZIONALMENTE NEL 476 E FINISCE NEL 1492."
+                },
+                challenge: {
+                    type: "choice",
+                    question: "QUAL ERA LA RICCHEZZA PIÙ IMPORTANTE NELLA SOCIETÀ MEDIEVALE?",
+                    options: ["I TELEFONI", "LA TERRA", "LE AUTOMOBILI"],
+                    answer: 1,
+                    hints: [
+                        "SERVIVA PER COLTIVARE IL CIBO E DARE POTERE AI SIGNORI.",
+                        "È UN ELEMENTO NATURALE: LA TERRA."
+                    ],
+                    explain: "BRAVISSIMO! CHI POSSEDEVA LA TERRA AVEVA RICCHEZZA, CIBO E POTERE."
+                }
+            },
+            {
+                id: 2,
+                title: "MISSIONE 2 – LA SALA DEL SIGNORE",
+                subtitle: "IL FEUDALESIMO E LA SOCIETÀ",
+                icon: "👑",
+                reward: "SIGILLO DEL SIGNORE",
+                rewardIcon: "👑",
+                illustrationTitle: "SALA DEL SIGNORE FEUDALE",
+                keywords: ["FEUDALESIMO", "FEUDO", "VASSALLO", "FEDELTÀ", "SERVI DELLA GLEBA"],
+                discover: [
+                    "IL <span class='keyword-badge'>FEUDALESIMO</span> ERA UN SISTEMA BASATO SULLA CONCESSIONE DI UNA TERRA CHIAMATA <span class='keyword-badge'>FEUDO</span>.",
+                    "IL RE O UN GRANDE SIGNORE CONCEDEVA IL FEUDO A UN <span class='keyword-badge'>VASSALLO</span> IN CAMBIO DI <span class='keyword-badge'>FEDELTÀ</span> E AIUTO MILITARE.",
+                    "IL SIGNORE DOVEVA PROTEGGERE IL VASSALLO; IL VASSALLO DOVEVA OBBEDIRE E COMBATTERE PER IL SIGNORE.",
+                    "ATTENZIONE: LA GERARCHIA FEUDALE E I GRUPPI SOCIALI NON SONO LA STESSA COSA. NELLA SOCIETÀ C'ERANO: <strong>NOBILI, ECCLESIASTICI, CONTADINI, ARTIGIANI</strong>.",
+                    "ALCUNI CONTADINI ERANO <span class='keyword-badge'>SERVI DELLA GLEBA</span> (LEGATI ALLA TERRA), ALTRI AVEVANO CONDIZIONI DIVERSE."
+                ],
+                observeDesc: "NELLA SALA DEL SIGNORE VEDI IL TRONO, GLI STEMMI E IL MOMENTO DEL GIURAMENTO: IL VASSALLO PROMETTE FEDELTÀ AL SIGNORE.",
+                practice: {
+                    type: "choice",
+                    question: "COME SI CHIAMA LA TERRA CHE IL RE CONCEDE AL VASSALLO?",
+                    options: ["FEUDO", "PALESTRA", "STAZIONE"],
+                    answer: 0,
+                    hints: [
+                        "LA PAROLA INIZIA CON 'FEU...'.",
+                        "SI CHIAMA FEUDO."
+                    ],
+                    explain: "PERFETTO! IL FEUDO È IL TERRENO CONCESSO IN CAMBIO DI FEDELTÀ E SERVIZIO MILITARE."
+                },
+                challenge: {
+                    type: "choice",
+                    question: "CHI PROMETTE FEDELTÀ E AIUTO MILITARE PER RICEVERE IL FEUDO?",
+                    options: ["IL VASSALLO", "IL SERVO DELLA GLEBA", "IL CUOCO"],
+                    answer: 0,
+                    hints: [
+                        "FA PARTE DEL RAPPORTO TRA SIGNORE E...",
+                        "È IL VASSALLO!"
+                    ],
+                    explain: "OTTIMO! IL VASSALLO RICEVE IL FEUDO E PROMETTE FEDELTÀ AL SIGNORE."
+                }
+            },
+            {
+                id: 3,
+                title: "MISSIONE 3 – LE MURA DELLA FORTEZZA",
+                subtitle: "L'EUROPA SI DIFENDE",
+                icon: "🛡️",
+                reward: "SCUDO DELLA FORTEZZA",
+                rewardIcon: "🛡️",
+                illustrationTitle: "MURA E SISTEMI DI DIFESA",
+                keywords: ["IMPERO CAROLINGIO", "VICHINGHI", "SARACENI", "UNGARI", "X SECOLO"],
+                discover: [
+                    "DOPO LA DISSOLUZIONE DELL'<span class='keyword-badge'>IMPERO CAROLINGIO</span>, IL POTERE CENTRALE SI INDEBOLÌ E SI FRAMMENTÒ.",
+                    "L'EUROPA DIVENTÒ PIÙ INSICURA PERCHÉ ARRIVARONO INCURSIONI DI DIVERSI POPOLI: <span class='keyword-badge'>VICHINGHI</span>, <span class='keyword-badge'>SARACENI</span> E <span class='keyword-badge'>UNGARI</span>.",
+                    "NON CI FU UNA SOLA CAUSA: L'INSICUREZZA E L'INDEBOLIMENTO DEL RE FAVORIRONO I POTERI LOCALI.",
+                    "SOPRATTUTTO A PARTIRE DAL <span class='keyword-badge'>X SECOLO</span>, SI DIFFUSERO I CASTELLI PER PROTEGGERE LA POPOLAZIONE E I TERRITORI."
+                ],
+                observeDesc: "OSSERVA LE MURA POSSENTI E LE TORRI: SERVIVANO PER AVVISTARE I PERICOLI DA LONTANO E DIFENDERE GLI ABITANTI.",
+                practice: {
+                    type: "choice",
+                    question: "QUALI POPOLI COMPIVANO INCURSIONI IN EUROPA IN QUESTO PERIODO?",
+                    options: ["VICHINGHI, SARACENI E UNGARI", "ASTRONAUTI", "ROMANI ANTICHI"],
+                    answer: 0,
+                    hints: [
+                        "SONO TRE POPOLI CHE ARRIVAVANO DA DIVERSE DIREZIONI.",
+                        "VICHINGHI, SARACENI E UNGARI."
+                    ],
+                    explain: "CORRETTO! LE INCURSIONI DI VICHINGHI, SARACENI E UNGARI AUMENTARONO IL BISOGNO DI DIFESA."
+                },
+                challenge: {
+                    type: "choice",
+                    question: "A PARTIRE DA QUALE SECOLO SI DIFFONDONO SOPRATTUTTO I CASTELLI?",
+                    options: ["X SECOLO", "XXI SECOLO", "I SECOLO"],
+                    answer: 0,
+                    hints: [
+                        "È IL NUMERO ROMANO PER 10.",
+                        "IL X SECOLO (ANNI 900)."
+                    ],
+                    explain: "BRAVO! SOPRATTUTTO DAL X SECOLO I CASTELLI DIVENTARONO SEMPRE PIÙ DIFFUSI."
+                }
+            },
+            {
+                id: 4,
+                title: "MISSIONE 4 – ESPLORA IL CASTELLO",
+                subtitle: "LA STRUTTURA DELLA FORTEZZA",
+                icon: "🏹",
+                reward: "CHIAVE DEL MASTIO",
+                rewardIcon: "🗝️",
+                illustrationTitle: "MAPPA INTERATTIVA DELLA FORTEZZA",
+                keywords: ["MASTIO", "MERLI", "PONTE LEVATOIO", "FOSSATO", "SARACINESCA"],
+                discover: [
+                    "OGNI PARTE DEL CASTELLO AVEVA UNA FUNZIONE PRECISA. LE CARATTERISTICHE CAMBIAVANO IN BASE AL PERIODO, AL TERRITORIO E ALLE RISORSE.",
+                    "IL <span class='keyword-badge'>MASTIO</span> ERA LA TORRE PRINCIPALE E PIÙ ALTA. I <span class='keyword-badge'>MERLI</span> PROTEGGEVANO I SOLDATI SULLE MURA.",
+                    "IL <span class='keyword-badge'>PONTE LEVATOIO</span> SI ALZAVA SOPRA IL <span class='keyword-badge'>FOSSATO</span>. LA <span class='keyword-badge'>SARACINESCA</span> ERA LA GRATA DI FERRO ALLA PORTA.",
+                    "LE <strong>FERITOIE</strong> ERANO FESSURE PER GLI ARCIERI. IL <strong>CORTILE INTERNO</strong> ERA LO SPAZIO CENTRALE PER LA VITA DI TUTTI I GIORNI."
+                ],
+                observeDesc: "TOCCA I PULSANTI SUL DISEGNO DEL CASTELLO PER SCOPRIRE IL NOME E LA FUNZIONE DI OGNI PARTE!",
+                hasCastleExplorer: true,
+                practice: {
+                    type: "choice",
+                    question: "COME SI CHIAMA LA TORRE PRINCIPALE E PIÙ ALTA DEL CASTELLO?",
+                    options: ["MASTIO", "POZZO", "STALLA"],
+                    answer: 0,
+                    hints: [
+                        "È L'ULTIMO RIFUGIO DEL SIGNORE IN CASO DI ATTACCO.",
+                        "SI CHIAMA MASTIO."
+                    ],
+                    explain: "PERFETTO! IL MASTIO È LA TORRE PRINCIPALE E PIÙ SICURA DEL CASTELLO."
+                },
+                challenge: {
+                    type: "choice",
+                    question: "A COSA SERVIVA IL PONTE LEVATOIO?",
+                    options: ["AD ATTRAVERSARE IL FOSSATO E ISOLARE LA PORTA", "A CUCINARE IL PANE", "A SUONARE LA MUSICA"],
+                    answer: 0,
+                    hints: [
+                        "SI POTEVA ALZARE QUANDO ARRIVAVANO I NEMICI.",
+                        "SERVIVA AD ATTRAVERSARE IL FOSSATO."
+                    ],
+                    explain: "ESATTO! ALZANDO IL PONTE LEVATOIO SI IMPEDIVA AI NEMICI DI RAGGIUNGERE IL PORTONE."
+                }
+            },
+            {
+                id: 5,
+                title: "MISSIONE 5 – LA VITA QUOTIDIANA",
+                subtitle: "VIVERE NEL CASTELLO",
+                icon: "🔥",
+                reward: "CHIAVE DELLE SCUDERIE",
+                rewardIcon: "🔑",
+                illustrationTitle: "CUCINA E SCUDERIE MEDIEVALI",
+                keywords: ["CUCINA", "SCUDERIE", "POZZO", "FABBRO", "MAGAZZINI"],
+                discover: [
+                    "NEL CASTELLO NON VIVEVANO SOLO I NOBILI, MA TANTI LAVORATORI ESSENZIALI.",
+                    "NELLA <span class='keyword-badge'>CUCINA</span> I CUOCHI PREPARAVANO I PASTI SUL FUOCO. I <span class='keyword-badge'>MAGAZZINI</span> CONSERVAVANO IL CIBO.",
+                    "IL <span class='keyword-badge'>POZZO</span> FORNIVA L'ACQUA POTABILE, INDISPENSABILE ANCHE DURANTE UN ASSEDIO.",
+                    "NELLE <span class='keyword-badge'>SCUDERIE</span> GLI SCUDIERI CURAVANO I CAVALLI, MENTRE IL <span class='keyword-badge'>FABBRO</span> FORGIAVA ARMI, FERRI DI CAVALLO E ATTREZZI."
+                ],
+                observeDesc: "LA VITA DEI LAVORATORI ERA MOLTO PIÙ FATICOSA DI QUELLA DEI NOBILI, MA IL LORO LAVORO ERA NECESSARIO PER TUTTA LA FORTEZZA.",
+                practice: {
+                    type: "choice",
+                    question: "CHI FORGIAVA LE ARMI, GLI SCUDI E I FERRI DI CAVALLO?",
+                    options: ["IL FABBRO", "IL MUSICO", "LA DAMA"],
+                    answer: 0,
+                    hints: [
+                        "LAVORA CON IL FERRO, IL FUOCO E IL MARTELLO.",
+                        "È IL FABBRO."
+                    ],
+                    explain: "ESATTO! IL FABBRO ERA UN ARTIGIANO FONDAMENTALE NEL CASTELLO."
+                },
+                challenge: {
+                    type: "choice",
+                    question: "PERCHÉ IL POZZO ERA FONDAMENTALE DENTRO IL CASTELLO?",
+                    options: ["PER AVERE ACQUA SEMPRE DISPONIBILE", "PER DECORARE IL MURO", "PER CUSTODIRE LE SPADE"],
+                    answer: 0,
+                    hints: [
+                        "SENZA DI ESSA NON SI PUÒ BERE NÉ CUCINARE.",
+                        "FORNIVA ACQUA ANCHE IN CASO DI ASSEDIO."
+                    ],
+                    explain: "BRAVO! L'ACQUA DEL POZZO PERMETTEVA DI RESISTERE ANCHE SE I NEMICI CIRCONDAVANO IL CASTELLO."
+                }
+            },
+            {
+                id: 6,
+                title: "MISSIONE 6 – LA VITA DI CORTE",
+                subtitle: "IL SIGNORE, I NOBILI E I CAVALIERI",
+                icon: "⚔️",
+                reward: "SPADA DEL CAVALIERE",
+                rewardIcon: "⚔️",
+                illustrationTitle: "GRANDE SALA DEI BANCHETTI",
+                keywords: ["CAVALIERE", "BANCHETTO", "DAME", "SCUDIERO", "CORTE"],
+                discover: [
+                    "NELLA GRANDE SALA DELLA <span class='keyword-badge'>CORTE</span>, IL SIGNORE ACCOGLIEVA OSPITI, DAME E CAVALIERI.",
+                    "SI ORGANIZZAVANO GRANDI <span class='keyword-badge'>BANCHETTI</span>, CERIMONIE, MUSICA E INTRATTENIMENTI CON GIULLARI E MENESTRELLI.",
+                    "IL <span class='keyword-badge'>CAVALIERE</span> ERA UN GUERRIERO A CAVALLO, SIMBOLO DI ONORE E FORZA MILITARE.",
+                    "I GIOVANI NOBILI STUDIAVANO E SI ADDESTRAVANO PRIMA COME PAGGI, POI COME <span class='keyword-badge'>SCUDIERI</span>, FINO A DIVENTARE CAVALIERI."
+                ],
+                observeDesc: "OSSERVA LA TAVOLA IMBANDITA: I NOBILI MANGIAVANO CIBO ABBONDANTE MENTRE I SERVITORI LAVORAVANO E LA MUSICA RENDEVA L'ATMOSFERA FESTOSA.",
+                practice: {
+                    type: "choice",
+                    question: "CHI AIUTAVA IL CAVALIERE E IMPARAVA IL MESTIERE DELLE ARMI?",
+                    options: ["LO SCUDIERO", "IL FORNAIO", "IL CONTADINO"],
+                    answer: 0,
+                    hints: [
+                        "PORTA LO SCUDO E CURA L'ARMATURA DEL CAVALIERE.",
+                        "È LO SCUDIERO."
+                    ],
+                    explain: "OTTIMO! LO SCUDIERO ERA IL GIOVANE APPRENDISTA DEL CAVALIERE."
+                },
+                challenge: {
+                    type: "choice",
+                    question: "COME SI CHIAMANO LE GRANDI FESTE A TAVOLA DEI NOBILI?",
+                    options: ["BANCHETTI", "ESAMI", "TORNEI D'ACQUA"],
+                    answer: 0,
+                    hints: [
+                        "SI SVOLGEVANO NELLA GRANDE SALA CON MUSICA E CIBO.",
+                        "SI CHIAMANO BANCHETTI."
+                    ],
+                    explain: "PERFETTO! I BANCHETTI MOSTRAVANO LA RICCHEZZA E IL POTERE DEL SIGNORE."
+                }
+            },
+            {
+                id: 7,
+                title: "MISSIONE 7 – IL MISTERO DELLE SEGRETE",
+                subtitle: "ENIGMI E PROVE DI OSSERVAZIONE",
+                icon: "🗝️",
+                reward: "CHIAVE SEGRETA",
+                rewardIcon: "🗝️",
+                illustrationTitle: "SEGRETE E PASSAGGI SEGRETI",
+                keywords: ["SEGRETE", "PASSAGGIO SEGRETO", "ENIGMA", "MEMORIA"],
+                discover: [
+                    "SEI ENTRATO NELLE <span class='keyword-badge'>SEGRETE</span>: UN LUOGO MISTERIOSO MA NON SPAVENTOSO!",
+                    "QUI SI TROVANO ANTICHI <span class='keyword-badge'>PASSAGGI SEGRETI</span> CHE SERVIVANO PER METTERSI IN SALVO IN CASO DI PERICOLO.",
+                    "PER APRIRE LA PORTA SEGRETA DEVI USARE LA TUA <span class='keyword-badge'>MEMORIA</span> E RICORDARE CIÒ CHE HAI IMPARATO NELLE ALTRE MISSIONI."
+                ],
+                observeDesc: "LE TORCE ILLUMINANO LE PIETRE ANTICHE: RISOLVI GLI INDOVINELLI PER TROVARE LA CHIAVE SEGRETA!",
+                practice: {
+                    type: "choice",
+                    question: "INDOVINELLO: NON SONO UN RE, MA RICEVO UN FEUDO E GIURO FEDELTÀ. CHI SONO?",
+                    options: ["IL VASSALLO", "IL FOSSATO", "IL MERLO"],
+                    answer: 0,
+                    hints: [
+                        "RICORDA LA MISSIONE 2 SUL FEUDALESIMO.",
+                        "SONO IL VASSALLO."
+                    ],
+                    explain: "INDOVINATO! IL VASSALLO GIURA FEDELTÀ AL SIGNORE PER RICEVERE IL FEUDO."
+                },
+                challenge: {
+                    type: "choice",
+                    question: "VERO O FALSO: I CASTELLI MEDIEVALI ERANO TUTTI UGUALI IN OGNI LUOGO E PERIODO?",
+                    options: ["FALSO", "VERO"],
+                    answer: 0,
+                    hints: [
+                        "CAMBIAVANO IN BASE AL TERRITORIO, AL PERIODO E ALLE RISORSE.",
+                        "LA RISPOSTA È FALSO."
+                    ],
+                    explain: "BRAVISSIMO! OGNI CASTELLO ERA DIVERSO IN BASE ALLA STORIA, AL TERRENO E AI MATERIALI DISPONIBILI."
+                }
+            },
+            {
+                id: 8,
+                title: "MISSIONE 8 – LA GRANDE PROVA FINALE",
+                subtitle: "IL SUPERAMENTO DELLA PROVA",
+                icon: "🏆",
+                reward: "GRANDE SIGILLO DEL CASTELLO",
+                rewardIcon: "🏅",
+                illustrationTitle: "GRANDE PROVA FINALE E RIPASSO ORALE",
+                keywords: ["MEDIOEVO", "FEUDO", "DIFESA", "CASTELLO", "VITA DI CORTE"],
+                discover: [
+                    "COMPLIMENTI! SEI ARRIVATO ALLA <span class='keyword-badge'>GRANDE PROVA FINALE</span>.",
+                    "SUPERA L'ULTIMA SFIDA PER CONQUISTARE IL <strong>GRANDE SIGILLO DEL CASTELLO</strong> E SBLOCCARE IL <strong>GIOCO ARCADE SUL PONTE LEVATOIO</strong>!",
+                    "<strong>RIPASSO ORALE GUIDATO:</strong> PROVA A RACCONTARE A VOCE AL TUO INSEGNANTE:<br>1) QUANDO INIZIA E FINISCE IL MEDIOEVO.<br>2) CHE COS'È UN FEUDO.<br>3) TRE PARTI DEL CASTELLO.<br>4) CHI LAVORAVA NEL CASTELLO."
+                ],
+                observeDesc: "RILEGGI CON CALMA LE PAROLE CHIAVE DI TUTTE LE MISSIONI PRIMA DI RISPONDERE.",
+                practice: {
+                    type: "choice",
+                    question: "QUALE PERIODO VA DAL 476 AL 1492?",
+                    options: ["IL MEDIOEVO", "LA PREISTORIA", "IL FUTURO"],
+                    answer: 0,
+                    hints: [
+                        "È L'ARGOMENTO DI TUTTA LA NOSTRA AVVENTURA.",
+                        "IL MEDIOEVO."
+                    ],
+                    explain: "ECCELLENTE! HAI MEMORIZZATO LE DATE FONDAMENTALI DEL MEDIOEVO."
+                },
+                challenge: {
+                    type: "choice",
+                    question: "PERCHÉ IL SIGNORE E IL VASSALLO AVEVANO OBBLIGHI RECIPROCI?",
+                    options: ["IL SIGNORE PROTEGGEVA E CONCEDEVA IL FEUDO, IL VASSALLO DAVA FEDELTÀ E AIUTO MILITARE", "PER GIOCARE A CALCIO", "PERCHÉ NON C'ERANO CASTELLI"],
+                    answer: 0,
+                    hints: [
+                        "PENSA AL PATTO DEL FEUDALESIMO.",
+                        "PROTEZIONE E FEUDO IN CAMBIO DI FEDELTÀ E AIUTO MILITARE."
+                    ],
+                    explain: "STRAORDINARIO! HAI DIMOSTRATO DI CONOSCERE IL CASTELLO MEDIEVALE E IL FEUDALESIMO!"
+                }
+            }
+        ];
+
+        /* MAPPATURA DELLE 10 ILLUSTRAZIONI CARICATE (NOMI ORIGINALI PRESERVATI) */
+        const ASSET_IMAGES = {
+            hero: "Gemini_Generated_Image_925a4c58e4cd1fc4.jpeg",
+            mappa: "Gemini_Generated_Image_237582f1a9f2d2fd.jpeg",
+            sala_signore: "Gemini_Generated_Image_ce030a7108f871a2.jpeg",
+            mura: "Gemini_Generated_Image_22851bf28da43fdc.jpeg",
+            cucina: "Gemini_Generated_Image_29495d761b7c8f75.jpeg",
+            scuderie: "Gemini_Generated_Image_17b3180cf917d0dd.jpeg",
+            banchetti: "Gemini_Generated_Image_2e8a7cb053827b54.jpeg",
+            segrete: "Gemini_Generated_Image_a002ff8735d364f4.jpeg",
+            personaggi: "Gemini_Generated_Image_782783625cdeee39.jpeg",
+            arcade: "Gemini_Generated_Image_4ce3769d001d643d.jpeg"
+        };
+
+        const MISSION_IMAGES = {
+            1: ASSET_IMAGES.hero,
+            2: ASSET_IMAGES.sala_signore,
+            3: ASSET_IMAGES.mura,
+            4: ASSET_IMAGES.mappa,
+            5: ASSET_IMAGES.cucina,
+            6: ASSET_IMAGES.banchetti,
+            7: ASSET_IMAGES.segrete,
+            8: ASSET_IMAGES.personaggi
+        };
+
+        const CASTLE_PARTS = [
+            { id: "mastio", name: "MASTIO", icon: "🗼", desc: "LA TORRE PRINCIPALE, PIÙ ALTA E SICURA DEL CASTELLO." },
+            { id: "merli", name: "MERLI", icon: "🧱", desc: "I DENTI IN CIMA ALLE MURA CHE PROTEGGEVANO I SOLDATI." },
+            { id: "ponte", name: "PONTE LEVATOIO", icon: "🌉", desc: "SI ALZAVA PER IMPEDIRE AI NEMICI DI RAGGIUNGERE IL PORTONE." },
+            { id: "fossato", name: "FOSSATO", icon: "💧", desc: "IL CANALE INTORNO ALLE MURA CHE RENDEVA DIFFICILE L'ATTACCO." },
+            { id: "saracinesca", name: "SARACINESCA", icon: "⛓️", desc: "LA PESANTE GRATA DI FERRO CHE CHIUDEVA L'INGRESSO." },
+            { id: "feritoie", name: "FERITOIE", icon: "🏹", desc: "FESSURE STRETTE NELLE MURA PER TIRARE FRECCE AL RIPARO." },
+            { id: "cortile", name: "CORTILE INTERNO", icon: "🏛️", desc: "LO SPAZIO CENTRALE CON IL POZZO, LE SCUDERIE E LE BOTTEGHE." },
+            { id: "camminamento", name: "CAMMINAMENTO DI RONDA", icon: "🚶", desc: "IL SENTIERO SOPRA LE MURA DOVE LE GUARDIE CONTROLLAVANO." }
+        ];
+
+        /* ESERCIZI AGGIUNTIVI (5 IMPARA + 5 METTITI ALLA PROVA PER MISSIONE = 80 TOTALI) */
+        const EXTRA_EXERCISES = {
+            1: {
+                practice: [
+                    { type: "tf", question: "VERO O FALSO: IL MEDIOEVO È UN PERIODO CHE DURA CIRCA MILLE ANNI.", options: ["VERO", "FALSO"], answer: 0, hints: ["CONTA GLI ANNI TRA IL 476 E IL 1492.", "SONO POCO PIÙ DI MILLE ANNI."], explain: "ESATTO! DAL 476 AL 1492 PASSANO CIRCA MILLE ANNI." },
+                    { type: "fill", question: "COMPLETA: NEL MEDIOEVO LA ______ ERA LA RICCHEZZA PIÙ IMPORTANTE.", options: ["TERRA", "PLASTICA", "ELETTRICITÀ"], answer: 0, hints: ["SERVIVA PER COLTIVARE E DAVA POTERE AI SIGNORI.", "È LA PAROLA 'TERRA'."], explain: "BRAVISSIMO! CHI POSSEDEVA LA TERRA AVEVA CIBO, RICCHEZZA E POTERE." },
+                    { type: "image", img: "hero", question: "OSSERVA L'IMMAGINE: QUALE EDIFICIO OFFRIVA PROTEZIONE ALLA POPOLAZIONE?", options: ["IL CASTELLO", "IL GRATTACIELO", "L'AEROPORTO"], answer: 0, hints: ["HA MURA ALTE, TORRI E UN PONTE LEVATOIO.", "È IL CASTELLO."], explain: "OTTIMO! IL CASTELLO ERA IL CENTRO DI DIFESA E COMANDO." },
+                    { type: "order", question: "RIORDINA IN MODO CRONOLOGICO DAL PIÙ ANTICO AL PIÙ RECENTE:", items: ["CADUTA IMPERO ROMANO (476)", "PERIODO MEDIEVALE", "SCOPERTA DELL'AMERICA (1492)"], hints: ["IL MEDIOEVO INIZIA NEL 476.", "LA FINE DEL MEDIOEVO È IL 1492."], explain: "PERFETTO! 476 -> MEDIOEVO -> 1492." }
+                ],
+                challenge: [
+                    { type: "tf", question: "VERO O FALSO: IL MEDIOEVO INIZIA CON LA SCOPERTA DELL'AMERICA NEL 1492.", options: ["VERO", "FALSO"], answer: 1, hints: ["IL 1492 È LA DATA FINALE CONVENZIONALE, NON L'INIZIO.", "È FALSO: IL MEDIOEVO INIZIA NEL 476."], explain: "CORRETTO! IL 1492 SEGNA CONVENZIONALMENTE LA FINE DEL MEDIOEVO, MENTRE L'INIZIO È IL 476." },
+                    { type: "match", question: "ABBINA OGNI CONCETTO AL SUO SIGNIFICATO:", pairs: [{ left: "476", right: "INIZIO DEL MEDIOEVO" }, { left: "1492", right: "FINE DEL MEDIOEVO" }, { left: "CASTELLO", right: "LUOGO DI PROTEZIONE" }], hints: ["476 È LA DATA PIÙ ANTICA.", "IL CASTELLO SERVIVA PER DIFENDERE."], explain: "ECCELLENTE! HAI ABBINATO CORRETTAMENTE DATE E CONCETTI." },
+                    { type: "fill", question: "COMPLETA: CHI POSSEDEVA LA TERRA AVEVA ______.", options: ["POTERE", "UN TELEVISORE", "UN TRENO"], answer: 0, hints: ["È UNA PAROLA CHIAVE DELLA MISSIONE 1.", "SI DICE 'POTERE'."], explain: "ESATTO! LA TERRA ERA LA FONTE DEL POTERE NEL MEDIOEVO." },
+                    { type: "choice", question: "QUALE FUNZIONE AVEVANO I CASTELLI PER LA POPOLAZIONE?", options: ["OFFRIRE PROTEZIONE E DIFESA", "ORGANIZZARE VOLI AEREI", "VENDERE COMPUTER"], answer: 0, hints: ["NEL MEDIOEVO C'ERANO SPESSO PERICOLI.", "SERVIVANO A PROTEGGERE LE PERSONE."], explain: "OTTIMO LAVORO! I CASTELLI ERANO CENTRI DI DIFESA E COMANDO." }
+                ]
+            },
+            2: {
+                practice: [
+                    { type: "tf", question: "VERO O FALSO: IL VASSALLO PROMETTEVA FEDELTÀ E AIUTO MILITARE AL SIGNORE.", options: ["VERO", "FALSO"], answer: 0, hints: ["PENSA AL GIURAMENTO NELLA SALA DEL SIGNORE.", "È VERO."], explain: "ESATTO! IN CAMBIO DEL FEUDO, IL VASSALLO GIURAVA FEDELTÀ." },
+                    { type: "fill", question: "COMPLETA: IL SISTEMA BASATO SULLA CONCESSIONE DEL FEUDO SI CHIAMA ______.", options: ["FEUDALESIMO", "CINEMA", "TURISMO"], answer: 0, hints: ["DERIVA DALLA PAROLA 'FEUDO'.", "SI CHIAMA FEUDALESIMO."], explain: "BRAVO! IL FEUDALESIMO SI BASAVA SUL RAPPORTO TRA SIGNORE E VASSALLO." },
+                    { type: "image", img: "sala_signore", question: "OSSERVA L'IMMAGINE: IN QUALE LUOGO AVVENIVA IL GIURAMENTO DI FEDELTÀ?", options: ["SALA DEL SIGNORE", "CUCINA", "FOSSATO"], answer: 0, hints: ["CI SONO IL TRONO E GLI STEMMI.", "È LA SALA DEL SIGNORE."], explain: "PERFETTO! IL SIGNORE ACCOGLIEVA IL VASSALLO NELLA SUA SALA." },
+                    { type: "choice", question: "CHI ERA LEGATO ALLA TERRA CHE COLTIVAVA?", options: ["IL SERVO DELLA GLEBA", "IL RE", "IL VASSALLO"], answer: 0, hints: ["ERANO ALCUNI CONTADINI.", "SI CHIAMAVANO SERVI DELLA GLEBA."], explain: "CORRETTO! I SERVI DELLA GLEBA LAVORAVANO LA TERRA DEL SIGNORE." }
+                ],
+                challenge: [
+                    { type: "match", question: "ABBINA OGNI PERSONAGGIO AL SUO RUOLO:", pairs: [{ left: "SIGNORE", right: "CONCEDE IL FEUDO E PROTEGGE" }, { left: "VASSALLO", right: "GIURA FEDELTÀ E AIUTO MILITARE" }, { left: "SERVO DELLA GLEBA", right: "CONTADINO LEGATO ALLA TERRA" }], hints: ["IL SIGNORE HA IL POTERE PIÙ GRANDE.", "IL SERVO DELLA GLEBA COLTIVA LA TERRA."], explain: "OTTIMO! HAI DISTINTO BENE I RUOLI FEUDALI." },
+                    { type: "order", question: "RIORDINA I PASSAGGI DEL PATTO FEUDALE:", items: ["IL SIGNORE CONCEDE IL FEUDO", "IL VASSALLO GIURA FEDELTÀ", "RECIPROCA PROTEZIONE E AIUTO"], hints: ["PRIMA SI CONCEDE LA TERRA.", "POI SI FA IL GIURAMENTO."], explain: "PERFETTO! QUESTO È IL MECCANISMO DEL FEUDALESIMO." },
+                    { type: "tf", question: "VERO O FALSO: GERARCHIA FEUDALE E GRUPPI SOCIALI SONO LA STESSA IDENTICA COSA.", options: ["VERO", "FALSO"], answer: 1, hints: ["RILEGGI LA SEZIONE 'SCOPRI' DELLA MISSIONE 2.", "LA RISPOSTA È FALSO."], explain: "BRAVO! NELLA SOCIETÀ C'ERANO NOBILI, ECCLESIASTICI, CONTADINI E ARTIGIANI." },
+                    { type: "fill", question: "COMPLETA: NELLA SOCIETÀ MEDIEVALE C'ERANO NOBILI, ECCLESIASTICI, CONTADINI E ______.", options: ["ARTIGIANI", "ASTRONAUTI", "PILOTI"], answer: 0, hints: ["ERANO LAVORATORI CHE CREAVANO OGGETTI A MANO.", "SONO GLI ARTIGIANI."], explain: "ESATTO! GLI ARTIGIANI ERANO UN GRUPPO IMPORTANTE DELLA SOCIETÀ." }
+                ]
+            },
+            3: {
+                practice: [
+                    { type: "tf", question: "VERO O FALSO: DOPO L'IMPERO CAROLINGIO IL POTERE CENTRALE SI INDEBOLÌ.", options: ["VERO", "FALSO"], answer: 0, hints: ["L'EUROPA DIVENTÒ PIÙ INSICURA.", "È VERO."], explain: "ESATTO! L'INDEBOLIMENTO DEL RE FAVORÌ I POTERI LOCALI." },
+                    { type: "fill", question: "COMPLETA: I CASTELLI SI DIFFUSERO SOPRATTUTTO DAL ______ SECOLO.", options: ["X", "I", "XXI"], answer: 0, hints: ["CORRISPONDE AGLI ANNI 900.", "È IL X SECOLO."], explain: "BRAVO! IL X SECOLO VIDE UNA GRANDE DIFFUSIONE DEI CASTELLI." },
+                    { type: "image", img: "mura", question: "OSSERVA L'IMMAGINE: A COSA SERVIVANO MURA ALTE E TORRI?", options: ["A DIFENDERE E AVVISTARE I PERICOLI", "A FARE LA SPESA", "A GIOCARE A PALLA"], answer: 0, hints: ["SERVIVANO CONTRO LE INCURSIONI.", "DIFENDERE E AVVISTARE."], explain: "OTTIMO! LE MURA PROTEGGEVANO GLI ABITANTI." },
+                    { type: "choice", question: "COSA ACCADDE DOPO LA DISSOLUZIONE DELL'IMPERO CAROLINGIO?", options: ["IL POTERE SI FRAMMENTÒ", "SPARIRONO TUTTI I CASTELLI", "SI COSTRUIRONO AUTOSTRADE"], answer: 0, hints: ["IL RE DIVENTÒ PIÙ DEBOLE.", "IL POTERE SI FRAMMENTÒ."], explain: "CORRETTO! I SIGNORI LOCALI ACQUISIRONO PIÙ POTERE." }
+                ],
+                challenge: [
+                    { type: "match", question: "ABBINA OGNI ELEMENTO ALLA SUA FUNZIONE:", pairs: [{ left: "MURA POSSENTI", right: "PROTEGGERE DAI NEMICI" }, { left: "TORRI", right: "AVVISTARE DA LONTANO" }, { left: "VICHINGHI, SARACENI, UNGARI", right: "POPOLI DELLE INCURSIONI" }], hints: ["LE TORRI SONO ALTE PER GUARDARE LONTANO.", "VICHINGHI, SARACENI E UNGARI COMPIVANO INCURSIONI."], explain: "ECCELLENTE! HAI CAPITO IL CONTESTO STORICO." },
+                    { type: "order", question: "RIORDINA LE CAUSE CHE PORTARONO ALLA DIFFUSIONE DEI CASTELLI:", items: ["DISSOLUZIONE IMPERO CAROLINGIO", "INCURSIONI E INSICUREZZA", "DIFFUSIONE DEI CASTELLI (X SECOLO)"], hints: ["PRIMA SI INDEBOLISCE L'IMPERO.", "POI ARRIVA L'INSICUREZZA."], explain: "PERFETTO! QUESTA È LA SEQUENZA STORICA CORRETTA." },
+                    { type: "tf", question: "VERO O FALSO: CI FU UNA SOLA E UNICA CAUSA PER LA NASCITA DEI CASTELLI.", options: ["VERO", "FALSO"], answer: 1, hints: ["INDEBOLIMENTO DEL RE E INSICUREZZA ERANO PIÙ CAUSE.", "LA RISPOSTA È FALSO."], explain: "BRAVISSIMO! NON CI FU UNA SOLA CAUSA, MA PIÙ FATTORI." },
+                    { type: "fill", question: "COMPLETA: I ______ ERANO UNO DEI POPOLI CHE COMPIVANO INCURSIONI.", options: ["VICHINGHI", "PINGUINI", "ROBOT"], answer: 0, hints: ["INSIEME A SARACENI E UNGARI.", "I VICHINGHI."], explain: "ESATTO! VICHINGHI, SARACENI E UNGARI." }
+                ]
+            },
+            4: {
+                practice: [
+                    { type: "tf", question: "VERO O FALSO: I MERLI PROTEGGEVANO I SOLDATI SOPRA LE MURA.", options: ["VERO", "FALSO"], answer: 0, hints: ["SONO I 'DENTI' IN CIMA ALLE MURA.", "È VERO."], explain: "ESATTO! I MERLI OFFRIVANO RIPARO AI DIFENSORI." },
+                    { type: "fill", question: "COMPLETA: LA GRATA DI FERRO CHE CHIUDEVA L'INGRESSO SI CHIAMA ______.", options: ["SARACINESCA", "FONTANA", "FINESTRA"], answer: 0, hints: ["INIZIA CON 'SARA...'.", "È LA SARACINESCA."], explain: "BRAVO! LA SARACINESCA BLOCCAVA IL PORTONE." },
+                    { type: "image", img: "mappa", question: "OSSERVA LA MAPPA: COME SI CHIAMA IL CANALE INTORNO ALLE MURA?", options: ["FOSSATO", "CORRIDOIO", "PIAZZA"], answer: 0, hints: ["SPESSO ERA PIENO D'ACQUA.", "È IL FOSSATO."], explain: "OTTIMO! IL FOSSATO OSTACOLAVA L'ATTACCO NEMICO." },
+                    { type: "choice", question: "A COSA SERVIVANO LE FERITOIE?", options: ["A TIRARE FRECCE AL RIPARO", "A STENDERE I PANNI", "A GUARDARE LA TV"], answer: 0, hints: ["ERANO FESSURE STRETTE NELLE MURA.", "PER GLI ARCIERI."], explain: "CORRETTO! GLI ARCIERI COLPIVANO I NEMICI SENZA ESPORSI." }
+                ],
+                challenge: [
+                    { type: "match", question: "ABBINA LA PARTE DEL CASTELLO ALLA SUA FUNZIONE:", pairs: [{ left: "MASTIO", right: "TORRE PRINCIPALE" }, { left: "PONTE LEVATOIO", right: "ATTRAVERSA IL FOSSATO" }, { left: "CORTILE INTERNO", right: "SPAZIO CENTRALE DI VITA" }], hints: ["IL MASTIO È LA TORRE PIÙ ALTA.", "IL PONTE SI ALZA SOPRA IL FOSSATO."], explain: "ECCELLENTE! CONOSCI BENE LA STRUTTURA DEL CASTELLO." },
+                    { type: "order", question: "RIORDINA I SISTEMI CHE UN VISITATORE INCONTRA ENTRANDO:", items: ["FOSSATO E PONTE LEVATOIO", "SARACINESCA DEL PORTONE", "CORTILE INTERNO"], hints: ["PRIMA SI ATTRAVERSA IL FOSSATO.", "DOPO LA PORTA SI ARRIVA NEL CORTILE."], explain: "PERFETTO! È IL VERO PERCORSO D'INGRESSO!" },
+                    { type: "tf", question: "VERO O FALSO: IL CAMMINAMENTO DI RONDA SERVIVA ALLE GUARDIE PER CONTROLLARE.", options: ["VERO", "FALSO"], answer: 0, hints: ["È IL SENTIERO SOPRA LE MURA.", "È VERO."], explain: "BRAVISSIMO! LE GUARDIE CAMMINAVANO LUNGO LE MURA." },
+                    { type: "fill", question: "COMPLETA: LE ______ ERANO FESSURE STRETTE PER GLI ARCIERI.", options: ["FERITOIE", "SCUDERIE", "CUCINE"], answer: 0, hints: ["SERVIVANO PER DIFENDERE IL CASTELLO.", "SI CHIAMANO FERITOIE."], explain: "ESATTO! LE FERITOIE PROTEGGEVANO GLI ARCIERI." }
+                ]
+            },
+            5: {
+                practice: [
+                    { type: "tf", question: "VERO O FALSO: NEL CASTELLO VIVEVANO SOLO I NOBILI.", options: ["VERO", "FALSO"], answer: 1, hints: ["C'ERANO ANCHE CUOCHI, FABBRI E SCUDIERI.", "LA RISPOSTA È FALSO."], explain: "ESATTO! TANTI LAVORATORI VIVEVANO E LAVORAVANO NEL CASTELLO." },
+                    { type: "fill", question: "COMPLETA: NELLE ______ GLI SCUDIERI CURAVANO I CAVALLI.", options: ["SCUDERIE", "SEGRETE", "TORRI"], answer: 0, hints: ["È IL LUOGO DEI CAVALLI.", "SONO LE SCUDERIE."], explain: "BRAVO! I CAVALLI ERANO CURATI NELLE SCUDERIE." },
+                    { type: "image", img: "cucina", question: "OSSERVA L'IMMAGINE: COSA SI FACEVA NELLA CUCINA MEDIEVALE?", options: ["SI PREPARAVANO I PASTI SUL FUOCO", "SI FORGIAVANO LE SPADE", "SI DORMIVA SUI CAVALLI"], answer: 0, hints: ["CI SONO PENTOLE, CIBO E FUOCO.", "SI PREPARAVANO I PASTI."], explain: "OTTIMO! I CUOCHI LAVORAVANO VICINO AL FUOCO." },
+                    { type: "image", img: "scuderie", question: "OSSERVA L'IMMAGINE: QUALE ANIMALE ERA ESSENZIALE NELLE SCUDERIE?", options: ["IL CAVALLO", "IL COCCODRILLO", "IL DELFINO"], answer: 0, hints: ["SERVIVA AI CAVALIERI E AI TRASPORTI.", "IL CAVALLO."], explain: "CORRETTO! NELLE SCUDERIE SI CURAVANO I CAVALLI." }
+                ],
+                challenge: [
+                    { type: "match", question: "ABBINA OGNI LUOGO O LAVORATORE ALLA SUA FUNZIONE:", pairs: [{ left: "FABBRO", right: "FORGIA ARMI E ATTREZZI" }, { left: "MAGAZZINI", right: "CONSERVANO IL CIBO" }, { left: "POZZO", right: "FORNISCE ACQUA POTABILE" }], hints: ["IL FABBRO LAVORA IL FERRO.", "IL POZZO DÀ ACQUA."], explain: "ECCELLENTE! HAI CAPITO LA VITA QUOTIDIANA." },
+                    { type: "order", question: "RIORDINA I PASSAGGI PER PREPARARE UN PASTO NEL CASTELLO:", items: ["PRENDERE CIBO DAI MAGAZZINI", "PRENDERE ACQUA DAL POZZO", "CUOCERE SUL FUOCO IN CUCINA"], hints: ["PRIMA SI PRENDONO GLI INGREDIENTI.", "ALLA FINE SI CUOCE."], explain: "PERFETTO! QUESTO ERA IL LAVORO DEI CUOCHI." },
+                    { type: "tf", question: "VERO O FALSO: LA VITA DEI LAVORATORI ERA PIÙ FATICOSA DI QUELLA DEI NOBILI.", options: ["VERO", "FALSO"], answer: 0, hints: ["I LAVORATORI LAVORAVANO TUTTO IL GIORNO.", "È VERO."], explain: "BRAVISSIMO! IL LORO LAVORO ERA PERÒ ESSENZIALE PER TUTTI." },
+                    { type: "choice", question: "PERCHÉ I MAGAZZINI ERANO IMPORTANTI IN UN CASTELLO?", options: ["PER CONSERVARE LE SCORTE DI CIBO", "PER TENERCI I CAVALLI", "PER DORMIRE"], answer: 0, hints: ["SERVIVANO SOPRATTUTTO IN CASO DI ASSEDIO.", "PER CONSERVARE IL CIBO."], explain: "ESATTO! SENZA SCORTE NON SI RESISTEVA A LUNGO." }
+                ]
+            },
+            6: {
+                practice: [
+                    { type: "tf", question: "VERO O FALSO: IL CAVALIERE ERA UN GUERRIERO A CAVALLO.", options: ["VERO", "FALSO"], answer: 0, hints: ["È SIMBOLO DI ONORE E FORZA MILITARE.", "È VERO."], explain: "ESATTO! IL CAVALIERE COMBATTEVA A CAVALLO." },
+                    { type: "fill", question: "COMPLETA: DURANTE I BANCHETTI C'ERANO MUSICA, GIULLARI E ______.", options: ["MENESTRELLI", "ASTRONAUTI", "IDRAULICI"], answer: 0, hints: ["SONO ARTISTI CHE INTRATTENEVANO LA CORTE.", "I MENESTRELLI."], explain: "BRAVO! GIULLARI E MENESTRELLI ANIMAVANO LA CORTE." },
+                    { type: "image", img: "banchetti", question: "OSSERVA L'IMMAGINE: QUALE MOMENTO DELLA VITA DI CORTE È RAPPRESENTATO?", options: ["UN GRANDE BANCHETTO", "UN ASSALTO AL FOSSATO", "IL LAVORO DEL FABBRO"], answer: 0, hints: ["CI SONO TAVOLE IMBANDITE E OSPITI.", "UN GRANDE BANCHETTO."], explain: "OTTIMO! I BANCHETTI MOSTRAVANO LA RICCHEZZA DEL SIGNORE." },
+                    { type: "order", question: "RIORDINA IL PERCORSO PER DIVENTARE CAVALIERE:", items: ["PAGGIO", "SCUDIERO", "CAVALIERE"], hints: ["SI COMINCIA DA GIOVANI COME PAGGIO.", "IL TRAGUARDO FINALE È CAVALIERE."], explain: "PERFETTO! PAGGIO -> SCUDIERO -> CAVALIERE." }
+                ],
+                challenge: [
+                    { type: "match", question: "ABBINA OGNI PAROLA DELLA CORTE AL SUO SIGNIFICATO:", pairs: [{ left: "BANCHETTO", right: "GRANDE FESTA A TAVOLA" }, { left: "SCUDIERO", right: "APPRENDISTA DEL CAVALIERE" }, { left: "CORTE", right: "LUOGO DI DAME E NOBILI" }], hints: ["LO SCUDIERO AIUTA IL CAVALIERE.", "AL BANCHETTO SI MANGIA E SI FESTEGGIA."], explain: "ECCELLENTE! CONOSCI BENE LA VITA DI CORTE." },
+                    { type: "tf", question: "VERO O FALSO: I BANCHETTI ERANO PASTI SEGRETI SENZA MUSICA NÉ OSPITI.", options: ["VERO", "FALSO"], answer: 1, hints: ["NELLA SALA C'ERANO OSPITI, MUSICA E GIULLARI.", "È FALSO: ERANO GRANDI CERIMONIE FESTOSE."], explain: "CORRETTO! I BANCHETTI ERANO GRANDI FESTE A TAVOLA PER MOSTRARE POTERE E PRESTIGIO." },
+                    { type: "fill", question: "COMPLETA: PRIMA DI DIVENTARE SCUDIERO, IL GIOVANE NOBILE ERA UN ______.", options: ["PAGGIO", "FORNAIO", "VICHINGO"], answer: 0, hints: ["È IL PRIMO GRADINO DEL PERCORSO.", "È IL PAGGIO."], explain: "BRAVISSIMO! SI INIZIAVA COME PAGGIO." },
+                    { type: "choice", question: "DOVE IL SIGNORE ACCOGLIEVA OSPITI, DAME E CAVALIERI?", options: ["NELLA GRANDE SALA", "NEL FOSSATO", "IN STALLA"], answer: 0, hints: ["È IL LUOGO DEI BANCHETTI.", "NELLA GRANDE SALA."], explain: "ESATTO! LA GRANDE SALA ERA IL CUORE DELLA CORTE." }
+                ]
+            },
+            7: {
+                practice: [
+                    { type: "tf", question: "VERO O FALSO: I PASSAGGI SEGRETI SERVIVANO PER METTERSI IN SALVO IN CASO DI PERICOLO.", options: ["VERO", "FALSO"], answer: 0, hints: ["ERANO VIE NASCOSTE NELLA PIETRA.", "È VERO."], explain: "ESATTO! POTEVANO SALVARE LA VITA DURANTE UN ATTACCO." },
+                    { type: "fill", question: "COMPLETA: LE ______ ERANO UN LUOGO MISTERIOSO DEL CASTELLO.", options: ["SEGRETE", "PIAZZE", "SPIAGGE"], answer: 0, hints: ["È IL NOME DELLA MISSIONE 7.", "SONO LE SEGRETE."], explain: "BRAVO! SEI NELLE SEGRETE DEL CASTELLO." },
+                    { type: "image", img: "segrete", question: "OSSERVA L'IMMAGINE: COSA ILLUMINA LE PIETRE DELLE SEGRETE?", options: ["LE TORCE", "I SEMAFORI", "I COMPUTER"], answer: 0, hints: ["HANNO LA FIAMMA SUL MURO.", "SONO LE TORCE."], explain: "OTTIMO! LE TORCE ILLUMINAVANO I SOTTERRANEI." },
+                    { type: "choice", question: "INDOVINELLO: MI ALZO SOPRA IL FOSSATO PER FERMARE I NEMICI. CHI SONO?", options: ["IL PONTE LEVATOIO", "IL POZZO", "LA CUCINA"], answer: 0, hints: ["RICORDA LA MISSIONE 4.", "IL PONTE LEVATOIO."], explain: "INDOVINATO! IL PONTE LEVATOIO PROTEGGEVA IL PORTONE." }
+                ],
+                challenge: [
+                    { type: "match", question: "ABBINA OGNI INDOVINELLO ALLA RISPOSTA GIUSTA:", pairs: [{ left: "FORGIO ARMI E FERRI DI CAVALLO", right: "FABBRO" }, { left: "SONO LA TORRE PIÙ ALTA", right: "MASTIO" }, { left: "FORNISCO ACQUA POTABILE", right: "POZZO" }], hints: ["IL MASTIO È LA TORRE PRINCIPALE.", "IL POZZO DÀ L'ACQUA."], explain: "ECCELLENTE! HAI RISOLTO TUTTI GLI INDOVINELLI!" },
+                    { type: "order", question: "RIORDINA I PASSAGGI PER USCIRE DALLE SEGRETE:", items: ["USARE LE TORCE PER VEDERE", "RISOLVERE L'ENIGMA", "APRIRE IL PASSAGGIO SEGRETO"], hints: ["PRIMA SERVE LUCE.", "POI SI RISOLVE L'ENIGMA."], explain: "PERFETTO! ORA LA VIA È LIBERA!" },
+                    { type: "fill", question: "COMPLETA: PER APRIRE LA PORTA SEGRETA SERVE LA TUA ______.", options: ["MEMORIA", "TELEVISIONE", "BICICLETTA"], answer: 0, hints: ["DEVI RICORDARE LE ALTRE MISSIONI.", "È LA MEMORIA."], explain: "BRAVISSIMO! HAI USATO BENE LA TUA MEMORIA." },
+                    { type: "choice", question: "COSA INIZIA NEL 476 E FINISCE NEL 1492?", options: ["IL MEDIOEVO", "LA PREISTORIA", "OGGI"], answer: 0, hints: ["È UN PERIODO DI CIRCA MILLE ANNI.", "IL MEDIOEVO."], explain: "CORRETTO! NON L'HAI DIMENTICATO!" }
+                ]
+            },
+            8: {
+                practice: [
+                    { type: "tf", question: "VERO O FALSO: IL FEUDO ERA UNA TERRA CONCESSA DAL SIGNORE AL VASSALLO.", options: ["VERO", "FALSO"], answer: 0, hints: ["RIPASSO DELLA MISSIONE 2.", "È VERO."], explain: "ESATTO! È IL CUORE DEL FEUDALESIMO." },
+                    { type: "fill", question: "COMPLETA: IL ______ ERA LA TORRE PRINCIPALE E PIÙ SICURA DEL CASTELLO.", options: ["MASTIO", "FOSSATO", "POZZO"], answer: 0, hints: ["INIZIA CON 'M'.", "È IL MASTIO."], explain: "BRAVO! HAI RIPASSATO BENE LE PARTI DEL CASTELLO." },
+                    { type: "image", img: "personaggi", question: "OSSERVA L'IMMAGINE: QUALE GRUPPO NON MANCAVA NEL CASTELLO?", options: ["NOBILI E LAVORATORI", "ASTRONAUTI", "ROBOT"], answer: 0, hints: ["NEL CASTELLO C'ERANO SIGNORI, DAME, CAVALIERI E ARTIGIANI.", "NOBILI E LAVORATORI."], explain: "OTTIMO! TUTTI AVEVANO UN RUOLO PRECISO." },
+                    { type: "choice", question: "QUALI POPOLI COMPIVANO INCURSIONI NEL PERIODO PRIMA DEL X SECOLO?", options: ["VICHINGHI, SARACENI E UNGARI", "EXTRATERRESTRI", "MARZIANI"], answer: 0, hints: ["RIPASSO DELLA MISSIONE 3.", "VICHINGHI, SARACENI E UNGARI."], explain: "CORRETTO! OTTIMA MEMORIA!" }
+                ],
+                challenge: [
+                    { type: "match", question: "ABBINA OGNI MISSIONE AL SUO ARGOMENTO:", pairs: [{ left: "MISSIONE 1", right: "DATE DEL MEDIOEVO (476-1492)" }, { left: "MISSIONE 2", right: "FEUDALESIMO E VASSALLO" }, { left: "MISSIONE 5", right: "CUCINA, SCUDERIE E FABBRO" }], hints: ["LA MISSIONE 1 PARLA DELL'INIZIO.", "LA MISSIONE 5 PARLA DELLA VITA QUOTIDIANA."], explain: "STRAORDINARIO! PADRONEGGI TUTTO IL PERCORSO!" },
+                    { type: "order", question: "RIORDINA QUESTI EVENTI STORICI:", items: ["476: INIZIO MEDIOEVO", "X SECOLO: DIFFUSIONE CASTELLI", "1492: FINE MEDIOEVO"], hints: ["476 È IL PRIMO ANNO.", "1492 È L'ULTIMO."], explain: "PERFETTO! CRONOLOGIA IMPECCABILE!" },
+                    { type: "tf", question: "VERO O FALSO: SUPERARE LA MISSIONE 8 CONFERISCE IL GRANDE SIGILLO DEL CASTELLO.", options: ["VERO", "FALSO"], answer: 0, hints: ["È LA RICOMPENSA FINALE.", "È VERO."], explain: "ESATTO! SEI PRONTO PER IL GRANDE SIGILLO!" },
+                    { type: "fill", question: "COMPLETA: NEL CASTELLO, L'ACQUA POTABILE VENIVA PRESA DAL ______.", options: ["POZZO", "MERLO", "MASTIO"], answer: 0, hints: ["SERVIVA ANCHE DURANTE GLI ASSEDI.", "DAL POZZO."], explain: "ECCELLENTE! HAI SUPERATO LA GRANDE PROVA FINALE!" }
+                ]
+            }
+        };
+
+        /* =====================================================================
+           3. APPLICAZIONE PRINCIPALE, RANDOMIZZAZIONE E STATO (LOCALSTORAGE)
+           ===================================================================== */
+        const app = {
+            state: {
+                completed: [],
+                theme: 'light',
+                audio: true
+            },
+            currentMissionId: null,
+            currentTab: 'scopri',
+            hintLevel: { practice: 0, challenge: 0 },
+            exIndex: { practice: 0, challenge: 0 },
+            exDone: { practice: {}, challenge: {} },
+            attemptCounter: {},
+            exerciseLayout: {},
+            matchState: {},
+            orderState: {},
+            passedPractice: false,
+            passedChallenge: false,
+            arcadeLoopId: null,
+            arcadeKeyDownHandler: null,
+            arcadeKeyUpHandler: null,
+            arcadeResizeHandler: null,
+            arcadeSelectWeapon: null,
+            arcadeStartTurn2: null,
+            arcadeMode: 'solo',
+
+            shuffleArray(arr, avoidIdentity = false) {
+                const copy = arr.slice();
+                if (copy.length <= 1) return copy;
+                for (let i = copy.length - 1; i > 0; i--) {
+                    const j = Math.floor(Math.random() * (i + 1));
+                    const tmp = copy[i];
+                    copy[i] = copy[j];
+                    copy[j] = tmp;
+                }
+                if (avoidIdentity) {
+                    const isSame = copy.every((val, idx) => val === arr[idx]);
+                    if (isSame) {
+                        const swapIdx = (Math.floor(Math.random() * (copy.length - 1)) + 1) % copy.length;
+                        const tmp = copy[0];
+                        copy[0] = copy[swapIdx];
+                        copy[swapIdx] = tmp;
+                    }
+                }
+                return copy;
+            },
+
+            getAttemptKey(missionId, kind, idx) { return `${missionId}_${kind}_${idx}`; },
+            getSessionKey(missionId, kind, idx) {
+                const baseKey = this.getAttemptKey(missionId, kind, idx);
+                const attempt = this.attemptCounter[baseKey] || 0;
+                return `${baseKey}_a${attempt}`;
+            },
+            bumpAttempt(missionId, kind, idx) {
+                const baseKey = this.getAttemptKey(missionId, kind, idx);
+                this.attemptCounter[baseKey] = (this.attemptCounter[baseKey] || 0) + 1;
+                const newKey = `${baseKey}_a${this.attemptCounter[baseKey]}`;
+                delete this.exerciseLayout[newKey];
+                delete this.matchState[newKey];
+                delete this.orderState[newKey];
+            },
+            getOrCreateExerciseLayout(missionId, kind, idx, ex) {
+                const key = this.getSessionKey(missionId, kind, idx);
+                if (this.exerciseLayout[key]) return this.exerciseLayout[key];
+                let layout = { type: ex.type };
+                if (ex.type === 'choice' || ex.type === 'fill' || ex.type === 'image' || ex.type === 'tf') {
+                    const origIndices = ex.options.map((_, i) => i);
+                    const shuffledOrig = this.shuffleArray(origIndices, true);
+                    layout.options = shuffledOrig.map(origIdx => ({ text: ex.options[origIdx], origIdx, isCorrect: origIdx === ex.answer }));
+                } else if (ex.type === 'match') {
+                    const leftIndices = this.shuffleArray(ex.pairs.map((_, i) => i), true);
+                    let rightIndices = this.shuffleArray(ex.pairs.map((_, i) => i), true);
+                    let guard = 0;
+                    while (guard < 8 && leftIndices.some((l, pos) => rightIndices[pos] === l)) {
+                        rightIndices = this.shuffleArray(ex.pairs.map((_, i) => i), true);
+                        guard++;
+                    }
+                    layout.leftOrder = leftIndices;
+                    layout.rightOrder = rightIndices;
+                } else if (ex.type === 'order') {
+                    layout.displayOrder = this.shuffleArray(ex.items.map((_, i) => i), true);
+                }
+                this.exerciseLayout[key] = layout;
+                return layout;
+            },
+            getExercisesFor(missionId, kind) {
+                const m = MISSIONS_DATA.find(x => x.id === missionId);
+                if (!m) return [];
+                const base = m[kind] ? [m[kind]] : [];
+                const extra = (EXTRA_EXERCISES[missionId] && EXTRA_EXERCISES[missionId][kind]) ? EXTRA_EXERCISES[missionId][kind] : [];
+                return base.concat(extra);
+            },
+
+            init() {
+                try {
+                    const saved = localStorage.getItem('castello_feudale_state_v1');
+                    if (saved) {
+                        const parsed = JSON.parse(saved);
+                        this.state = { ...this.state, ...parsed };
+                        if (!Array.isArray(this.state.completed)) this.state.completed = [];
+                    }
+                } catch (e) {}
+                if (this.state.theme === 'dark') document.body.classList.add('dark-theme');
+                SoundFX.enabled = Boolean(this.state.audio);
+                this.updateHeaderButtons();
+                this.showHome();
+            },
+
+            saveState() {
+                try { localStorage.setItem('castello_feudale_state_v1', JSON.stringify(this.state)); } catch (e) {}
+            },
+
+            updateHeaderButtons() {
+                const audioBtn = document.getElementById('btn-audio');
+                const themeBtn = document.getElementById('btn-theme');
+                if (audioBtn) audioBtn.innerHTML = this.state.audio ? '🔊 AUDIO: ON' : '🔇 AUDIO: OFF';
+                if (themeBtn) themeBtn.innerHTML = this.state.theme === 'dark' ? '☀️ TEMA CHIARO' : '🌙 TEMA SCURO';
+            },
+
+            toggleAudio() {
+                this.state.audio = !this.state.audio;
+                SoundFX.enabled = this.state.audio;
+                if (this.state.audio) SoundFX.click();
+                this.updateHeaderButtons();
+                this.saveState();
+            },
+
+            toggleTheme() {
+                SoundFX.click();
+                this.state.theme = this.state.theme === 'dark' ? 'light' : 'dark';
+                document.body.classList.toggle('dark-theme', this.state.theme === 'dark');
+                this.updateHeaderButtons();
+                this.saveState();
+            },
+
+            stopArcade() {
+                if (this.arcadeLoopId) { cancelAnimationFrame(this.arcadeLoopId); this.arcadeLoopId = null; }
+                if (this.arcadeKeyDownHandler) { window.removeEventListener('keydown', this.arcadeKeyDownHandler); this.arcadeKeyDownHandler = null; }
+                if (this.arcadeKeyUpHandler) { window.removeEventListener('keyup', this.arcadeKeyUpHandler); this.arcadeKeyUpHandler = null; }
+                if (this.arcadeResizeHandler) { window.removeEventListener('resize', this.arcadeResizeHandler); window.removeEventListener('orientationchange', this.arcadeResizeHandler); this.arcadeResizeHandler = null; }
+                this.arcadeSelectWeapon = null;
+                this.arcadeStartTurn2 = null;
+            },
+
+            showModal(icon, title, body, buttonsHtml) {
+                document.getElementById('modal-icon').innerHTML = icon;
+                document.getElementById('modal-title').innerHTML = title;
+                document.getElementById('modal-body').innerHTML = body;
+                document.getElementById('modal-actions').innerHTML = buttonsHtml;
+                const modal = document.getElementById('custom-modal');
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+            },
+
+            closeModal() {
+                SoundFX.click();
+                const modal = document.getElementById('custom-modal');
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            },
+
+            confirmReset() {
+                SoundFX.click();
+                this.showModal(
+                    '⚠️',
+                    'RICOMINCIARE IL PERCORSO?',
+                    'TUTTI I SIGILLI E I PROGRESSI SALVATI VERRANNO CANCELLATI.',
+                    `<button onclick="app.resetProgress()" class="btn-danger">SÌ, CANCELLA TUTTO</button>
+                     <button onclick="app.closeModal()" class="btn-secondary">ANNULLA</button>`
+                );
+            },
+
+            resetProgress() {
+                this.state.completed = [];
+                this.saveState();
+                this.closeModal();
+                this.showHome();
+            },
+
+            showHome() {
+                this.stopArcade();
+                SoundFX.select();
+                this.currentMissionId = null;
+                const root = document.getElementById('app-root');
+                const pct = Math.round((this.state.completed.length / MISSIONS_DATA.length) * 100);
+
+                let sealsHtml = MISSIONS_DATA.map(m => {
+                    const done = this.state.completed.includes(m.id);
+                    return `<div class="flex flex-col items-center p-2 rounded-xl border-2 ${done ? 'border-yellow-500 bg-yellow-500 bg-opacity-25 seal-glow' : 'opacity-60 border-yellow-900 bg-black bg-opacity-30'}">
+                        <span class="text-2xl">${done ? m.rewardIcon : '🔒'}</span>
+                        <span class="text-xs font-bold mt-1 text-center text-yellow-100">M${m.id}</span>
+                    </div>`;
+                }).join('');
+
+                let missionsGrid = MISSIONS_DATA.map(m => {
+                    const done = this.state.completed.includes(m.id);
+                    const thumb = MISSION_IMAGES[m.id] || ASSET_IMAGES.hero;
+                    return `<div class="medieval-card overflow-hidden p-0 flex flex-col justify-between transition transform hover:-translate-y-1">
+                        <div class="relative w-full h-44 bg-stone-900 overflow-hidden border-b-4" style="border-color: var(--accent-gold);">
+                            <img src="${thumb}" alt="${m.title}" class="w-full h-full object-cover" onerror="this.style.display='none';">
+                            <span class="absolute top-3 right-3 keyword-badge text-xs" style="background: rgba(24,17,11,0.9); color: #ffd166;">
+                                ${done ? '✅ COMPLETATA' : '⚔️ MISSIONE ' + m.id}
+                            </span>
+                        </div>
+                        <div class="p-5 flex-1 flex flex-col justify-between">
+                            <div>
+                                <h3 class="text-lg font-bold mb-1">${m.icon} ${m.title}</h3>
+                                <p class="text-sm mb-4" style="color: var(--text-muted);">${m.subtitle}</p>
+                            </div>
+                            <button onclick="app.openMission(${m.id})" class="btn-medieval w-full mt-2">
+                                ${done ? '🔄 RIVEDERE MISSIONE' : '🚪 ENTRA NELLA MISSIONE'}
+                            </button>
+                        </div>
+                    </div>`;
+                }).join('');
+
+                root.innerHTML = `
+                    <div class="animate-enter">
+                        <section class="game-hero-stage">
+                            <img src="${ASSET_IMAGES.hero}" alt="CASTELLO MEDIEVALE PRINCIPALE" class="game-hero-bg"
+                                 onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                            <div style="display:none;" class="absolute inset-0 items-center justify-center p-6 text-center bg-stone-900 text-yellow-200 font-bold">
+                                IMMAGINE NON TROVATA NELLA CARTELLA: ${ASSET_IMAGES.hero}
+                            </div>
+                            <div class="game-hero-overlay">
+                                <div class="inline-block mb-2 px-4 py-1 rounded-full font-bold text-sm" style="background: rgba(200,141,30,0.9); color: #1e140c;">
+                                    <span class="torch">🔥</span> AVVENTURA STORICA INTERATTIVA <span class="torch">🔥</span>
+                                </div>
+                                <h2 class="text-3xl sm:text-5xl font-bold mb-3" style="text-shadow: 0 4px 12px rgba(0,0,0,0.9);">
+                                    IL CASTELLO MEDIEVALE
+                                </h2>
+                                <p class="text-base sm:text-xl max-w-3xl mx-auto mb-5 text-yellow-50">
+                                    LA GRANDE AVVENTURA FEUDALE: ESPLORA GLI AMBIENTI, CONQUISTA TUTTI GLI 8 SIGILLI E ATTRAVERSA IL CASTELLO NEL PLATFORM FANTASY!
+                                </p>
+                                <div class="flex flex-wrap justify-center gap-4 mb-5">
+                                    <button onclick="app.openMission(1)" class="btn-medieval text-lg px-8 py-4">
+                                        ⚔️ INIZIA L'AVVENTURA
+                                    </button>
+                                    <button onclick="app.openArcade()" class="btn-secondary text-lg px-6 py-4" style="background: rgba(42,30,20,0.9); color: #ffd166 !important; border-color: #d9a036;">
+                                        🎮 ARCADE PLATFORM FANTASY
+                                    </button>
+                                </div>
+
+                                <div class="game-hud-bar max-w-3xl mx-auto">
+                                    <div class="flex justify-between text-sm font-bold mb-2">
+                                        <span>🏆 PROGRESSO AVVENTURA</span>
+                                        <span>${this.state.completed.length} / 8 SIGILLI (${pct}%)</span>
+                                    </div>
+                                    <div class="w-full h-4 rounded-full overflow-hidden border-2 border-yellow-600 bg-black bg-opacity-50 mb-4">
+                                        <div class="h-full transition-all duration-500" style="width: ${pct}%; background: linear-gradient(90deg, #c88d1e, #ffd166);"></div>
+                                    </div>
+                                    <div class="grid grid-cols-4 sm:grid-cols-8 gap-2">
+                                        ${sealsHtml}
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+
+                        <div class="medieval-card">
+                            <h2 class="text-2xl font-bold mb-3 flex items-center gap-2">
+                                <span>🗺️</span> MAPPA DEL CASTELLO
+                            </h2>
+                            ${this.getIllustrationHtml(ASSET_IMAGES.mappa, 'MAPPA ESPLORABILE DEL CASTELLO', 4)}
+                        </div>
+
+                        <h2 class="text-2xl font-bold mb-4 mt-6 flex items-center gap-2">
+                            <span>🏰</span> SCEGLI LA TUA MISSIONE
+                        </h2>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            ${missionsGrid}
+                        </div>
+
+                        <div class="text-center mt-8 mb-4">
+                            <button onclick="app.confirmReset()" class="btn-secondary text-sm">
+                                🗑️ RICOMINCIA PERCORSO
+                            </button>
+                        </div>
+                    </div>
+                `;
+            },
+
+            openMission(id) {
+                this.stopArcade();
+                SoundFX.door();
+                this.currentMissionId = id;
+                this.currentTab = 'scopri';
+                this.hintLevel = { practice: 0, challenge: 0 };
+                this.exIndex = { practice: 0, challenge: 0 };
+                this.exDone = { practice: {}, challenge: {} };
+                this.attemptCounter = {};
+                this.exerciseLayout = {};
+                this.matchState = {};
+                this.orderState = {};
+                this.passedPractice = false;
+                this.passedChallenge = this.state.completed.includes(id);
+                this.renderMission();
+            },
+
+            setTab(tab) {
+                SoundFX.click();
+                this.currentTab = tab;
+                this.renderMission();
+            },
+
+            renderMission() {
+                const m = MISSIONS_DATA.find(x => x.id === this.currentMissionId);
+                if (!m) return;
+                const root = document.getElementById('app-root');
+                const tabs = [
+                    { id: 'scopri', label: '📖 1. SCOPRI' },
+                    { id: 'osserva', label: '👀 2. OSSERVA' },
+                    { id: 'impara', label: '✏️ 3. IMPARA' },
+                    { id: 'prova', label: '⚔️ 4. METTITI ALLA PROVA' },
+                    { id: 'conquista', label: '🏆 5. CONQUISTA' }
+                ];
+
+                let contentHtml = '';
+                if (this.currentTab === 'scopri') {
+                    contentHtml = `
+                        <h3 class="text-xl font-bold mb-3">📖 ${m.subtitle}</h3>
+                        <div class="space-y-4 text-lg">
+                            ${m.discover.map(p => `<p class="p-3 rounded-xl border-2" style="border-color: var(--accent-border);">${p}</p>`).join('')}
+                        </div>
+                        <div class="mt-5">
+                            <h4 class="font-bold mb-2">🔑 PAROLE CHIAVE:</h4>
+                            <div>${m.keywords.map(k => `<span class="keyword-badge">${k}</span>`).join('')}</div>
+                        </div>
+                        <div class="mt-6 text-right">
+                            <button onclick="app.setTab('osserva')" class="btn-medieval">PROSEGUI A OSSERVA ➡️</button>
+                        </div>
+                    `;
+                } else if (this.currentTab === 'osserva') {
+                    const imgSrc = MISSION_IMAGES[m.id] || ASSET_IMAGES.hero;
+                    const extraImg = m.id === 5
+                        ? `<div class="mt-4 flex justify-center">${this.getIllustrationHtml(ASSET_IMAGES.scuderie, 'SCUDERIE E ADDESTRAMENTO', m.id)}</div>`
+                        : '';
+                    contentHtml = `
+                        <h3 class="text-xl font-bold mb-3">👀 OSSERVA: ${m.illustrationTitle}</h3>
+                        <div class="mb-4 flex justify-center">${this.getIllustrationHtml(imgSrc, m.illustrationTitle, m.id)}</div>
+                        ${extraImg}
+                        <p class="text-lg mb-4">${m.observeDesc}</p>
+                        ${m.hasCastleExplorer ? this.renderCastleExplorer() : ''}
+                        <div class="mt-6 text-right">
+                            <button onclick="app.setTab('impara')" class="btn-medieval">PROSEGUI A IMPARA ➡️</button>
+                        </div>
+                    `;
+                } else if (this.currentTab === 'impara') {
+                    contentHtml = this.renderExercise('practice', m.practice);
+                } else if (this.currentTab === 'prova') {
+                    contentHtml = this.renderExercise('challenge', m.challenge);
+                } else if (this.currentTab === 'conquista') {
+                    const done = this.state.completed.includes(m.id) || this.passedChallenge;
+                    if (done && !this.state.completed.includes(m.id)) {
+                        this.state.completed.push(m.id);
+                        this.saveState();
+                        SoundFX.fanfare();
+                    }
+                    contentHtml = `
+                        <div class="text-center py-6">
+                            <div class="text-7xl mb-4 ${done ? 'seal-glow' : 'opacity-40'}">${done ? m.rewardIcon : '🔒'}</div>
+                            <h3 class="text-2xl font-bold mb-2">${done ? 'CONGRATULAZIONI! HAI CONQUISTATO:' : 'RICOMPENSA DA SBLOCCARE'}</h3>
+                            <p class="text-xl font-bold keyword-badge mb-5">${m.reward}</p>
+                            <p class="mb-6 text-lg">${done ? 'QUESTA MISSIONE È ORA REGISTRATA NEL TUO DIARIO DEL CASTELLO!' : 'SUPERA LA SEZIONE "METTITI ALLA PROVA" PER OTTENERE QUESTO SIGILLO.'}</p>
+                            <div class="flex flex-wrap justify-center gap-3">
+                                <button onclick="app.printMission(${m.id})" class="btn-secondary">🖨️ STAMPA SCHEDA</button>
+                                ${m.id < 8 ? `<button onclick="app.openMission(${m.id + 1})" class="btn-medieval">PROSSIMA MISSIONE ➡️</button>` : `<button onclick="app.openArcade()" class="btn-medieval">🎮 GIOCA ALL'ARCADE FINALE!</button>`}
+                            </div>
+                        </div>
+                    `;
+                }
+
+                root.innerHTML = `
+                    <div class="animate-enter">
+                        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+                            <div>
+                                <button onclick="app.showHome()" class="btn-secondary text-sm mb-2">⬅️ TORNA ALLA MAPPA</button>
+                                <h2 class="text-2xl font-bold">${m.icon} ${m.title}</h2>
+                            </div>
+                            <button onclick="app.printMission(${m.id})" class="btn-secondary text-sm">
+                                🖨️ STAMPA SCHEDA
+                            </button>
+                        </div>
+
+                        <div class="flex flex-wrap gap-2 mb-5">
+                            ${tabs.map(t => `<button onclick="app.setTab('${t.id}')" class="tab-btn ${this.currentTab === t.id ? 'active' : ''}">${t.label}</button>`).join('')}
+                        </div>
+
+                        <div class="medieval-card">
+                            ${contentHtml}
+                        </div>
+                    </div>
+                `;
+            },
+
+            renderCastleExplorer() {
+                return `
+                    <div class="mt-4 p-4 rounded-xl border-2" style="border-color: var(--accent-gold);">
+                        <h4 class="font-bold mb-3">TOCCA UNA PARTE DEL CASTELLO PER LEGGERNE LA FUNZIONE:</h4>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            ${CASTLE_PARTS.map(p => `<button onclick="app.showCastlePart('${p.id}')" class="hotspot-btn">${p.icon} ${p.name}</button>`).join('')}
+                        </div>
+                        <div id="castle-part-info" class="p-4 rounded-xl font-bold text-lg" style="background-color: rgba(200,141,30,0.15); border: 2px solid var(--accent-gold);">
+                            👆 SELEZIONA UN PULSANTE QUI SOPRA.
+                        </div>
+                    </div>
+                `;
+            },
+
+            showCastlePart(id) {
+                SoundFX.select();
+                const part = CASTLE_PARTS.find(p => p.id === id);
+                if (!part) return;
+                const box = document.getElementById('castle-part-info');
+                if (box) box.innerHTML = `${part.icon} <span class="keyword-badge">${part.name}</span>: ${part.desc}`;
+            },
+
+            renderExercise(kind, _legacyEx) {
+                const list = this.getExercisesFor(this.currentMissionId, kind);
+                const idx = this.exIndex[kind] || 0;
+                const ex = list[idx];
+                const total = list.length;
+                const doneMap = this.exDone[kind] || {};
+                const completedCount = Object.keys(doneMap).filter(k => doneMap[k]).length;
+                const isDone = !!doneMap[idx];
+                const hintLvl = this.hintLevel[kind] || 0;
+                const layout = this.getOrCreateExerciseLayout(this.currentMissionId, kind, idx, ex);
+                const sKey = this.getSessionKey(this.currentMissionId, kind, idx);
+
+                const navHtml = `
+                    <div class="mb-4 p-3 rounded-xl border-2" style="border-color: var(--accent-border);">
+                        <div class="flex flex-wrap justify-between items-center gap-2 mb-2 text-sm font-bold">
+                            <span>${kind === 'practice' ? '✏️ SCHEDA IMPARA' : '⚔️ METTITI ALLA PROVA'} – ESERCIZIO ${idx + 1} DI ${total}</span>
+                            <span>COMPLETATI: ${completedCount} / ${total}</span>
+                        </div>
+                        <div class="flex flex-wrap gap-2">
+                            ${list.map((_, i) => `
+                                <button onclick="app.goToExercise('${kind}', ${i})"
+                                    class="px-3 py-1 rounded-lg font-bold border-2 text-sm"
+                                    style="${i === idx ? 'background: var(--accent-gold); color: #1e140c; border-color: #6b4706;' : (doneMap[i] ? 'background: rgba(36,107,56,0.22); border-color: var(--accent-green); color: var(--text-main);' : 'border-color: var(--accent-border); color: var(--text-main);')}">
+                                    ${doneMap[i] ? '✅ ' : ''}${i + 1}
+                                </button>
+                            `).join('')}
+                        </div>
+                    </div>
+                `;
+
+                const typeLabels = { choice: 'SCELTA MULTIPLA', tf: 'VERO O FALSO', fill: 'COMPLETAMENTO', match: 'ABBINAMENTO', order: 'RIORDINO', image: 'RICONOSCIMENTO IMMAGINE' };
+                let bodyHtml = '';
+                if (ex.type === 'image') {
+                    const imgSrc = ASSET_IMAGES[ex.img] || ASSET_IMAGES.hero;
+                    bodyHtml += `<div class="mb-4 flex justify-center">${this.getIllustrationHtml(imgSrc, ex.question, this.currentMissionId)}</div>`;
+                }
+
+                if (ex.type === 'match') {
+                    if (!this.matchState[sKey]) this.matchState[sKey] = { selectedLeft: null, matched: {} };
+                    const ms = this.matchState[sKey];
+                    bodyHtml += `
+                        <p class="text-sm font-bold mb-3" style="color: var(--text-muted);">TOCCA PRIMA UN ELEMENTO A SINISTRA, POI IL SUO ABBINAMENTO A DESTRA:</p>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mb-4">
+                            <div class="space-y-2">
+                                ${layout.leftOrder.map((origIdx) => {
+                                    const p = ex.pairs[origIdx];
+                                    const isMatched = !!ms.matched[origIdx];
+                                    const isSel = ms.selectedLeft === origIdx;
+                                    return `<button onclick="app.selectMatchLeft('${kind}', ${origIdx})" class="btn-secondary w-full text-left p-3 ${isSel ? 'border-yellow-500' : ''}" style="${isMatched ? 'background: rgba(36,107,56,0.22); border-color: var(--accent-green);' : (isSel ? 'background: rgba(200,141,30,0.28);' : '')}">${isMatched ? '✅ ' : ''}${p.left}</button>`;
+                                }).join('')}
+                            </div>
+                            <div class="space-y-2">
+                                ${layout.rightOrder.map((origIdx) => {
+                                    const r = ex.pairs[origIdx];
+                                    const isMatched = !!ms.matched[origIdx];
+                                    return `<button onclick="app.selectMatchRight('${kind}', ${origIdx})" class="btn-secondary w-full text-left p-3" style="${isMatched ? 'background: rgba(36,107,56,0.22); border-color: var(--accent-green);' : ''}">${isMatched ? '✅ ' : ''}${r.right}</button>`;
+                                }).join('')}
+                            </div>
+                        </div>
+                    `;
+                } else if (ex.type === 'order') {
+                    if (!this.orderState[sKey]) this.orderState[sKey] = { picked: [] };
+                    const os = this.orderState[sKey];
+                    bodyHtml += `
+                        <p class="text-sm font-bold mb-3" style="color: var(--text-muted);">TOCCA GLI ELEMENTI NELL'ORDINE CORRETTO (1 -> ${ex.items.length}):</p>
+                        <div class="grid grid-cols-1 gap-2 mb-3">
+                            ${layout.displayOrder.map((origIdx) => {
+                                const it = ex.items[origIdx];
+                                const pos = os.picked.indexOf(origIdx);
+                                return `<button onclick="app.pickOrderItem('${kind}', ${origIdx})" class="btn-secondary text-left p-3 flex items-center justify-between" style="${pos !== -1 ? 'background: rgba(200,141,30,0.22); border-color: var(--accent-gold);' : ''}"><span>${it}</span>${pos !== -1 ? `<span class="keyword-badge">${pos + 1}°</span>` : ''}</button>`;
+                            }).join('')}
+                        </div>
+                        <div class="flex flex-wrap gap-2 mb-3">
+                            <button onclick="app.resetOrder('${kind}')" class="btn-secondary text-sm">🔄 AZZERA ORDINE</button>
+                            <button onclick="app.checkOrder('${kind}')" class="btn-medieval text-sm">✅ VERIFICA ORDINE</button>
+                        </div>
+                    `;
+                } else {
+                    bodyHtml += `
+                        <div class="grid grid-cols-1 gap-3 mb-4">
+                            ${layout.options.map((opt, dIdx) => `<button onclick="app.checkAnswer('${kind}', ${dIdx})" class="btn-secondary text-left text-lg p-4 flex items-center gap-3"><span class="keyword-badge">${String.fromCharCode(65 + dIdx)}</span> ${opt.text}</button>`).join('')}
+                        </div>
+                    `;
+                }
+
+                let hintHtml = '';
+                if (hintLvl >= 1 && ex.hints && ex.hints[0]) hintHtml += `<div class="feedback-ok"><strong>💡 AIUTO 1:</strong> ${ex.hints[0]}</div>`;
+                if (hintLvl >= 2 && ex.hints && ex.hints[1]) hintHtml += `<div class="feedback-ok"><strong>💡 AIUTO 2:</strong> ${ex.hints[1]}</div>`;
+
+                const allDone = completedCount === total;
+                const nextBtn = idx < total - 1
+                    ? `<button onclick="app.goToExercise('${kind}', ${idx + 1})" class="btn-medieval">ESERCIZIO SUCCESSIVO ➡️</button>`
+                    : `<button onclick="app.setTab('${kind === 'practice' ? 'prova' : 'conquista'}')" class="btn-medieval">${kind === 'practice' ? 'VAI A METTITI ALLA PROVA ➡️' : 'VAI A CONQUISTA 🏆'}</button>`;
+
+                return `
+                    ${navHtml}
+                    <div class="mb-2"><span class="keyword-badge text-xs">${typeLabels[ex.type] || 'ESERCIZIO'}</span></div>
+                    <h3 class="text-xl font-bold mb-4">${ex.question}</h3>
+                    ${bodyHtml}
+                    <div class="flex flex-wrap gap-3 mt-3">
+                        <button onclick="app.showHint('${kind}')" class="btn-secondary text-sm">💡 CHIEDI UN SUGGERIMENTO</button>
+                    </div>
+                    <div id="ex-feedback">${isDone ? `<div class="feedback-ok"><strong>✅ OTTIMO LAVORO!</strong> ${ex.explain}</div>` : ''}</div>
+                    ${hintHtml}
+                    <div class="mt-6 flex flex-wrap justify-between gap-3">
+                        ${idx > 0 ? `<button onclick="app.goToExercise('${kind}', ${idx - 1})" class="btn-secondary">⬅️ PRECEDENTE</button>` : '<div></div>'}
+                        ${isDone || allDone ? nextBtn : ''}
+                    </div>
+                `;
+            },
+
+            goToExercise(kind, newIdx) {
+                SoundFX.click();
+                const wasDone = !!(this.exDone[kind] && this.exDone[kind][newIdx]);
+                this.exIndex[kind] = newIdx;
+                this.hintLevel[kind] = 0;
+                if (wasDone) this.bumpAttempt(this.currentMissionId, kind, newIdx);
+                this.renderMission();
+            },
+
+            markExerciseDone(kind) {
+                const idx = this.exIndex[kind] || 0;
+                this.exDone[kind][idx] = true;
+                const list = this.getExercisesFor(this.currentMissionId, kind);
+                const allDone = list.every((_, i) => !!this.exDone[kind][i]);
+                if (kind === 'practice' && allDone) this.passedPractice = true;
+                if (kind === 'challenge' && allDone) {
+                    this.passedChallenge = true;
+                    if (!this.state.completed.includes(this.currentMissionId)) {
+                        this.state.completed.push(this.currentMissionId);
+                        this.saveState();
+                    }
+                }
+            },
+
+            selectMatchLeft(kind, leftOrigIdx) {
+                SoundFX.select();
+                const idx = this.exIndex[kind] || 0;
+                const sKey = this.getSessionKey(this.currentMissionId, kind, idx);
+                if (!this.matchState[sKey]) this.matchState[sKey] = { selectedLeft: null, matched: {} };
+                this.matchState[sKey].selectedLeft = leftOrigIdx;
+                this.renderMission();
+            },
+
+            selectMatchRight(kind, rightOrigIdx) {
+                const idx = this.exIndex[kind] || 0;
+                const list = this.getExercisesFor(this.currentMissionId, kind);
+                const ex = list[idx];
+                const sKey = this.getSessionKey(this.currentMissionId, kind, idx);
+                const ms = this.matchState[sKey];
+                if (!ms || ms.selectedLeft === null) return;
+                if (ms.selectedLeft === rightOrigIdx) {
+                    SoundFX.correct();
+                    ms.matched[rightOrigIdx] = true;
+                    ms.selectedLeft = null;
+                    if (Object.keys(ms.matched).length === ex.pairs.length) this.markExerciseDone(kind);
+                    this.renderMission();
+                } else {
+                    SoundFX.wrong();
+                    ms.selectedLeft = null;
+                    const fb = document.getElementById('ex-feedback');
+                    if (fb) fb.innerHTML = `<div class="feedback-err"><strong>❌ ABBINAMENTO NON CORRETTO!</strong> RIPROVA O CHIEDI UN SUGGERIMENTO.</div>`;
+                }
+            },
+
+            pickOrderItem(kind, origItemIdx) {
+                SoundFX.select();
+                const idx = this.exIndex[kind] || 0;
+                const sKey = this.getSessionKey(this.currentMissionId, kind, idx);
+                if (!this.orderState[sKey]) this.orderState[sKey] = { picked: [] };
+                const os = this.orderState[sKey];
+                if (!os.picked.includes(origItemIdx)) {
+                    os.picked.push(origItemIdx);
+                    this.renderMission();
+                }
+            },
+
+            resetOrder(kind) {
+                SoundFX.click();
+                const idx = this.exIndex[kind] || 0;
+                const sKey = this.getSessionKey(this.currentMissionId, kind, idx);
+                this.orderState[sKey] = { picked: [] };
+                this.renderMission();
+            },
+
+            checkOrder(kind) {
+                const idx = this.exIndex[kind] || 0;
+                const list = this.getExercisesFor(this.currentMissionId, kind);
+                const ex = list[idx];
+                const sKey = this.getSessionKey(this.currentMissionId, kind, idx);
+                const os = this.orderState[sKey];
+                if (!os || os.picked.length !== ex.items.length) {
+                    SoundFX.wrong();
+                    const fb = document.getElementById('ex-feedback');
+                    if (fb) fb.innerHTML = `<div class="feedback-err"><strong>⚠️ SELEZIONA TUTTI GLI ELEMENTI</strong> PRIMA DI VERIFICARE.</div>`;
+                    return;
+                }
+                if (os.picked.every((val, pos) => val === pos)) {
+                    SoundFX.correct();
+                    this.markExerciseDone(kind);
+                    this.renderMission();
+                } else {
+                    SoundFX.wrong();
+                    const fb = document.getElementById('ex-feedback');
+                    if (fb) fb.innerHTML = `<div class="feedback-err"><strong>❌ ORDINE NON CORRETTO!</strong> AZZERA E RIPROVA.</div>`;
+                }
+            },
+
+            showHint(kind) {
+                SoundFX.select();
+                if (this.hintLevel[kind] < 2) this.hintLevel[kind]++;
+                this.renderMission();
+            },
+
+            checkAnswer(kind, displayedIdx) {
+                const exIdx = this.exIndex[kind] || 0;
+                const list = this.getExercisesFor(this.currentMissionId, kind);
+                const ex = list[exIdx];
+                const layout = this.getOrCreateExerciseLayout(this.currentMissionId, kind, exIdx, ex);
+                const chosen = layout.options && layout.options[displayedIdx];
+                const fb = document.getElementById('ex-feedback');
+                if (chosen && chosen.isCorrect) {
+                    SoundFX.correct();
+                    this.markExerciseDone(kind);
+                    this.renderMission();
+                } else {
+                    SoundFX.wrong();
+                    if (fb) fb.innerHTML = `<div class="feedback-err"><strong>❌ NON È CORRETTO!</strong> RIPROVA O CHIEDI UN SUGGERIMENTO.</div>`;
+                }
+            },
+
+            getIllustrationHtml(src, alt, missionId = 1) {
+                return `
+                <div class="game-scene-frame">
+                    <img src="${src}" alt="${alt}"
+                         onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                    <div style="display:none;" class="missing-asset-box">
+                        ⚠️ FILE IMMAGINE NON TROVATO: ${src}<br>
+                        <span class="text-sm font-normal">ASSICURATI CHE IL FILE .JPEG SIA NELLA STESSA CARTELLA DI INDEX.HTML.</span>
+                    </div>
+                </div>`;
+            },
+
+            printMission(id) {
+                SoundFX.click();
+                const m = MISSIONS_DATA.find(x => x.id === id);
+                if (!m) return;
+                const allPractice = this.getExercisesFor(id, 'practice');
+                const allChallenge = this.getExercisesFor(id, 'challenge');
+                const renderPrintEx = (ex, n) => {
+                    if (ex.type === 'match') return `<p><strong>${n}. ${ex.question}</strong></p>` + ex.pairs.map(p => `<p>[ ] ${p.left} — ____________ (${p.right})</p>`).join('');
+                    if (ex.type === 'order') return `<p><strong>${n}. ${ex.question}</strong></p>` + ex.items.map(it => `<p>[ ] ${it}</p>`).join('');
+                    return `<p><strong>${n}. ${ex.question}</strong></p>` + (ex.options || []).map(o => `<p>[ ] ${o}</p>`).join('');
+                };
+                const pa = document.getElementById('print-area');
+                pa.innerHTML = `
+                    <h1 style="text-align:center; border-bottom: 3px solid #000; padding-bottom: 8px;">IL CASTELLO MEDIEVALE – SCHEDA DIDATTICA</h1>
+                    <h2>${m.title}: ${m.subtitle}</h2>
+                    <div class="print-box"><h3>COSA DEVO SAPERE</h3>${m.discover.map(p => `<p>• ${p.replace(/<[^>]+>/g, '')}</p>`).join('')}</div>
+                    <div class="print-box"><h3>PAROLE CHIAVE</h3><p>${m.keywords.join(' – ')}</p></div>
+                    <div class="print-box"><h3>ESERCIZI – IMPARA (${allPractice.length} ESERCIZI)</h3>${allPractice.map((ex, i) => renderPrintEx(ex, i + 1)).join('<hr>')}</div>
+                    <div class="print-box"><h3>SFIDE – METTITI ALLA PROVA (${allChallenge.length} ESERCIZI)</h3>${allChallenge.map((ex, i) => renderPrintEx(ex, allPractice.length + i + 1)).join('<hr>')}</div>
+                `;
+                window.print();
+            },
+
+            printFinalSummary() {
+                SoundFX.click();
+                const pa = document.getElementById('print-area');
+                pa.innerHTML = `
+                    <h1 style="text-align:center; border-bottom: 3px solid #000; padding-bottom: 8px;">RIEPILOGO FINALE – IL CASTELLO MEDIEVALE</h1>
+                    <p><strong>MISSIONI COMPLETATE:</strong> ${this.state.completed.length} SU 8</p>
+                    ${MISSIONS_DATA.map(m => `<div class="print-box"><strong>${m.title}</strong> – ${this.state.completed.includes(m.id) ? 'COMPLETATA' : 'DA COMPLETARE'}<br>RICOMPENSA: ${m.reward}<br>PAROLE CHIAVE: ${m.keywords.join(', ')}</div>`).join('')}
+                `;
+                window.print();
+            },
+
+            /* =====================================================================
+               5. PLATFORM FANTASY MEDIEVALE (1P, 2P COOP/SFIDA, 2P A TURNI REALI)
+               ===================================================================== */
+            openArcade(selectedMode = null) {
+                this.stopArcade();
+                SoundFX.select();
+                const root = document.getElementById('app-root');
+
+                if (!selectedMode) {
+                    root.innerHTML = `
+                        <div class="animate-enter">
+                            <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+                                <button onclick="app.showHome()" class="btn-secondary text-sm">⬅️ TORNA ALLA MAPPA</button>
+                                <h2 class="text-xl sm:text-2xl font-bold">🎮 PLATFORM FANTASY: SCEGLI MODALITÀ</h2>
+                            </div>
+                            <div class="medieval-card">
+                                <p class="text-lg font-bold mb-5 text-center">
+                                    SELEZIONA COME VUOI AFFRONTARE L'ASSALTO AL CASTELLO (LIM, TASTIERA O TOUCH):
+                                </p>
+                                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                                    <div class="p-5 rounded-2xl flex flex-col justify-between" style="border: 3px solid var(--accent-gold); background: rgba(200,141,30,0.08);">
+                                        <div>
+                                            <div class="text-4xl mb-2">🛡️</div>
+                                            <h3 class="text-xl font-bold mb-2">GIOCATORE SINGOLO</h3>
+                                            <p class="text-sm mb-4" style="color: var(--text-muted);">
+                                                MODALITÀ CLASSICA: ARMI, POTENZIAMENTI, SALTO SUI NEMICI E BATTAGLIA FINALE CONTRO IL DRAGO.
+                                            </p>
+                                        </div>
+                                        <button onclick="app.openArcade('solo')" class="btn-medieval w-full">⚔️ GIOCA IN SOLO</button>
+                                    </div>
+                                    <div class="p-5 rounded-2xl flex flex-col justify-between" style="border: 3px solid var(--accent-gold); background: rgba(200,141,30,0.08);">
+                                        <div>
+                                            <div class="text-4xl mb-2">⚔️🛡️</div>
+                                            <h3 class="text-xl font-bold mb-2">2 GIOCATORI INSIEME</h3>
+                                            <p class="text-sm mb-4" style="color: var(--text-muted);">
+                                                DUE CAVALIERI SULLO STESSO PERCORSO (P1 WASD+F • P2 FRECCE+INVIO). ALLEATI O SFIDA!
+                                            </p>
+                                        </div>
+                                        <button onclick="app.openArcade('coop')" class="btn-medieval w-full">👥 2P CONTEMPORANEA</button>
+                                    </div>
+                                    <div class="p-5 rounded-2xl flex flex-col justify-between" style="border: 3px solid var(--accent-gold); background: rgba(200,141,30,0.08);">
+                                        <div>
+                                            <div class="text-4xl mb-2">🏆🔁</div>
+                                            <h3 class="text-xl font-bold mb-2">2 GIOCATORI A TURNI</h3>
+                                            <p class="text-sm mb-4" style="color: var(--text-muted);">
+                                                DUE PARTITE COMPLETE E SEPARATE: PRIMA GIOCA P1, POI P2 CON MONDO AZZERATO. CONFRONTO FINALE!
+                                            </p>
+                                        </div>
+                                        <button onclick="app.openArcade('turns')" class="btn-medieval w-full">🔁 2P A TURNI</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                    return;
+                }
+
+                this.arcadeMode = selectedMode;
+                const isCoop = selectedMode === 'coop';
+                const modeLabel = selectedMode === 'solo' ? '1P SOLO' : (isCoop ? '2P INSIEME' : '2P A TURNI');
+
+                root.innerHTML = `
+                    <div class="animate-enter">
+                        <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+                            <div class="flex flex-wrap gap-2">
+                                <button onclick="app.showHome()" class="btn-secondary text-sm">⬅️ TORNA ALLA MAPPA</button>
+                                <button onclick="app.openArcade()" class="btn-secondary text-sm">🔀 CAMBIA MODALITÀ</button>
+                            </div>
+                            <h2 class="text-lg sm:text-2xl font-bold">🎮 PLATFORM FANTASY (${modeLabel})</h2>
+                        </div>
+                        <div class="medieval-card">
+                            <div class="flex flex-wrap justify-between items-center font-bold mb-2 p-2 rounded-lg border-2 text-xs sm:text-sm gap-2" style="border-color: var(--accent-border);">
+                                <span id="arc-zone">🏰 ZONA 1: PONTE LEVATOIO</span>
+                                <span id="arc-score">P1: 0</span>
+                                <span id="arc-lives">P1: ❤️❤️❤️</span>
+                                <span id="arc-progress">DISTANZA: 0%</span>
+                            </div>
+                            <div class="flex flex-wrap justify-between items-center font-bold mb-3 px-2 text-xs sm:text-sm gap-2" style="color: var(--text-muted);">
+                                <span id="arc-buffs">SALTA SUI NEMICI PER ELIMINARLI!</span>
+                                <span id="arc-status">${isCoop ? 'P1: WASD+F (1/2/3) • P2: FRECCE+INVIO (7/8/9)' : 'TASTI: FRECCE/WASD • SPAZIO (SALTA) • F/SHIFT (ATTACCA) • 1/2/3'}</span>
+                            </div>
+                            <canvas id="arcadeCanvas"></canvas>
+
+                            <div id="arc-turn-banner" class="hidden mt-3 p-4 rounded-2xl text-center" style="border: 3px solid var(--accent-gold); background: rgba(200,141,30,0.14);">
+                                <div id="arc-turn-text" class="text-lg font-bold mb-3"></div>
+                                <button id="arc-start-turn2" class="btn-medieval text-base px-6 py-3">▶️ AVVIA PARTITA GIOCATORE 2</button>
+                            </div>
+
+                            <div class="flex flex-wrap justify-center items-center gap-2 mt-3">
+                                <button id="wpn-sword" onclick="app.arcadeSelectWeapon && app.arcadeSelectWeapon('sword')" class="weapon-btn active">1 ⚔️ SPADA</button>
+                                <button id="wpn-lance" onclick="app.arcadeSelectWeapon && app.arcadeSelectWeapon('lance')" class="weapon-btn" disabled>2 🔱 LANCIA (🔒)</button>
+                                <button id="wpn-axe" onclick="app.arcadeSelectWeapon && app.arcadeSelectWeapon('axe')" class="weapon-btn" disabled>3 🪓 ASCIA (🔒)</button>
+                                ${isCoop ? `<button id="arc-duel-toggle" class="btn-secondary text-sm px-3 py-2">🤝 ALLEATI: ON</button>` : ''}
+                            </div>
+
+                            <!-- CONTROLLI TOUCH / LIM GRANDI E SEPARATI -->
+                            <div class="grid grid-cols-1 ${isCoop ? 'lg:grid-cols-2' : ''} gap-4 mt-4">
+                                <div class="p-3 rounded-2xl border-2" style="border-color: #c88d1e; background: rgba(200,141,30,0.08);">
+                                    <div class="text-xs font-bold mb-2 text-center">${isCoop ? '🛡️ GIOCATORE 1 (ORO/CREMISI)' : '🛡️ COMANDI CAVALIERE'}</div>
+                                    <div class="flex flex-wrap justify-center gap-2">
+                                        <button id="arc-left" class="btn-medieval touch-pad-btn px-4 py-3 text-base">⬅️</button>
+                                        <button id="arc-jump" class="btn-medieval touch-pad-btn px-4 py-3 text-base">⬆️ SALTA</button>
+                                        <button id="arc-right" class="btn-medieval touch-pad-btn px-4 py-3 text-base">➡️</button>
+                                        <button id="arc-attack" class="btn-danger touch-pad-btn px-5 py-3 text-base">⚔️ COLPISCI</button>
+                                    </div>
+                                </div>
+                                ${isCoop ? `
+                                    <div class="p-3 rounded-2xl border-2" style="border-color: #4ea8de; background: rgba(78,168,222,0.12);">
+                                        <div class="text-xs font-bold mb-2 text-center">🛡️ GIOCATORE 2 (ZAFFIRO/SMERALDO)</div>
+                                        <div class="flex flex-wrap justify-center gap-2">
+                                            <button id="p2-left" class="btn-medieval touch-pad-btn px-4 py-3 text-base">⬅️</button>
+                                            <button id="p2-jump" class="btn-medieval touch-pad-btn px-4 py-3 text-base">⬆️ SALTA</button>
+                                            <button id="p2-right" class="btn-medieval touch-pad-btn px-4 py-3 text-base">➡️</button>
+                                            <button id="p2-attack" class="btn-danger touch-pad-btn px-5 py-3 text-base">⚔️ COLPISCI</button>
+                                        </div>
+                                    </div>
+                                ` : ''}
+                            </div>
+
+                            <div class="flex flex-wrap justify-center gap-3 mt-4">
+                                <button onclick="app.openArcade(app.arcadeMode)" class="btn-secondary px-5 py-3">🔄 RICOMINCIA</button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                this.initArcade(selectedMode);
+            },
+
+            initArcade(mode = 'solo') {
+                const canvas = document.getElementById('arcadeCanvas');
+                if (!canvas) return;
+                const ctx = canvas.getContext('2d');
+                const virtualW = 960;
+                const virtualH = 410;
+                const worldLength = 8800;
+                const groundY = 318;
+
+                const resize = () => {
+                    const rectW = canvas.clientWidth || virtualW;
+                    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+                    canvas.width = Math.round(rectW * dpr);
+                    canvas.height = Math.round(virtualH * dpr);
+                };
+                resize();
+                this.arcadeResizeHandler = resize;
+                window.addEventListener('resize', resize);
+                window.addEventListener('orientationchange', resize);
+
+                const isCoop = mode === 'coop';
+                const isTurns = mode === 'turns';
+                let friendlyFire = false;
+                let turnIndex = 0; // 0 = P1, 1 = P2
+                const turnResults = [null, null];
+                let awaitingTurn2Start = false;
+
+                let gameOver = false;
+                let won = false;
+                let time = 0;
+                let lastTime = performance.now();
+                let cameraX = 0;
+                let screenShake = 0;
+
+                const weaponSpecs = {
+                    sword: { label: 'SPADA REALE', dmg: 1, reach: 56, cooldown: 0.36, duration: 0.22 },
+                    lance: { label: 'LANCIA DA CAVALIERE', dmg: 1, reach: 105, cooldown: 0.44, duration: 0.24 },
+                    axe: { label: 'ASCIA DA BATTAGLIA', dmg: 2, reach: 72, cooldown: 0.56, duration: 0.28 }
+                };
+
+                const createPlayer = (id, xOffset, palette) => ({
+                    id,
+                    palette,
+                    x: 80 + xOffset,
+                    y: groundY - 62,
+                    w: 38,
+                    h: 62,
+                    vx: 0,
+                    vy: 0,
+                    facing: 1,
+                    onGround: true,
+                    jumpsLeft: 1,
+                    walkPhase: 0,
+                    attackTimer: 0,
+                    attackCooldown: 0,
+                    invulnTimer: 0,
+                    shieldActive: false,
+                    wingTimer: 0,
+                    goldenTimer: 0,
+                    score: 0,
+                    lives: 3,
+                    maxLives: 5,
+                    alive: true,
+                    currentWeapon: 'sword',
+                    unlockedWeapons: { sword: true, lance: false, axe: false },
+                    jumpConsumed: false
+                });
+
+                const gaps = [
+                    { x: 580, w: 120 },
+                    { x: 1240, w: 140 },
+                    { x: 2480, w: 130 },
+                    { x: 3560, w: 150 },
+                    { x: 4720, w: 145 },
+                    { x: 5980, w: 155 }
+                ];
+
+                const createPlatforms = () => ([
+                    { x: 1780, y: 238, w: 180, h: 20, type: 'stone' },
+                    { x: 2040, y: 182, w: 190, h: 20, type: 'stone' },
+                    { x: 2340, y: 222, w: 140, h: 20, type: 'stone' },
+                    { x: 2740, y: 240, w: 210, h: 20, type: 'stone' },
+                    { x: 3020, y: 176, w: 200, h: 20, type: 'stone' },
+                    { x: 3540, y: 228, w: 130, h: 20, type: 'moving', baseX: 3540, range: 65, speed: 1.5, phase: 0 },
+                    { x: 4220, y: 240, w: 180, h: 20, type: 'stone' },
+                    { x: 4460, y: 180, w: 220, h: 20, type: 'stone' },
+                    { x: 4760, y: 232, w: 150, h: 20, type: 'moving', baseX: 4760, range: 55, speed: 1.8, phase: 1.2 },
+                    { x: 5040, y: 215, w: 210, h: 20, type: 'stone' },
+                    { x: 5340, y: 168, w: 190, h: 20, type: 'stone' },
+                    { x: 6260, y: 238, w: 200, h: 20, type: 'stone' },
+                    { x: 6540, y: 190, w: 180, h: 20, type: 'stone' },
+                    { x: 7520, y: 236, w: 150, h: 18, type: 'stone' }
+                ]);
+
+                const createBarricades = () => ([
+                    { x: 960, w: 36, h: 44, broken: false, drop: 'coin' },
+                    { x: 1600, w: 38, h: 46, broken: false, drop: 'potion' },
+                    { x: 2940, w: 40, h: 46, broken: false, drop: 'shield' },
+                    { x: 3980, w: 40, h: 46, broken: false, drop: 'coin' },
+                    { x: 5220, w: 42, h: 48, broken: false, drop: 'wings' },
+                    { x: 6420, w: 42, h: 48, broken: false, drop: 'potion' }
+                ]);
+
+                const createEnemies = () => ([
+                    { type: 'goblin', x: 820, y: groundY - 40, w: 32, h: 40, minX: 740, maxX: 930, vx: 85, hp: 1, maxHp: 1, alive: true, phase: 0, flash: 0, drop: 'coin' },
+                    { type: 'goblin', x: 1840, y: 238 - 40, w: 32, h: 40, minX: 1790, maxX: 1920, vx: 80, hp: 1, maxHp: 1, alive: true, phase: 1.1, flash: 0, drop: 'lance' },
+                    { type: 'crow', x: 2220, y: 120, w: 36, h: 28, baseY: 125, minX: 2000, maxX: 2440, vx: 115, hp: 1, maxHp: 1, alive: true, phase: 0.4, flash: 0, drop: 'coin' },
+                    { type: 'skeleton', x: 2800, y: groundY - 54, w: 36, h: 54, minX: 2660, maxX: 3000, vx: 65, hp: 2, maxHp: 2, alive: true, phase: 0.2, flash: 0, drop: 'shield' },
+                    { type: 'goblin', x: 3080, y: 176 - 40, w: 32, h: 40, minX: 3030, maxX: 3180, vx: 85, hp: 1, maxHp: 1, alive: true, phase: 2.0, flash: 0, drop: 'wings' },
+                    { type: 'crow', x: 3820, y: 145, w: 36, h: 28, baseY: 150, minX: 3680, maxX: 4100, vx: 125, hp: 1, maxHp: 1, alive: true, phase: 1.7, flash: 0, drop: 'coin' },
+                    { type: 'skeleton', x: 4320, y: groundY - 54, w: 36, h: 54, minX: 4180, maxX: 4580, vx: 72, hp: 2, maxHp: 2, alive: true, phase: 0.9, flash: 0, drop: 'axe' },
+                    { type: 'goblin', x: 4520, y: 180 - 40, w: 32, h: 40, minX: 4470, maxX: 4640, vx: 90, hp: 1, maxHp: 1, alive: true, phase: 2.5, flash: 0, drop: 'coin' },
+                    { type: 'skeleton', x: 5480, y: groundY - 54, w: 36, h: 54, minX: 5300, maxX: 5760, vx: 78, hp: 2, maxHp: 2, alive: true, phase: 1.3, flash: 0, drop: 'golden' },
+                    { type: 'crow', x: 6160, y: 132, w: 36, h: 28, baseY: 138, minX: 5980, maxX: 6420, vx: 130, hp: 1, maxHp: 1, alive: true, phase: 2.8, flash: 0, drop: 'potion' },
+                    { type: 'skeleton', x: 6760, y: groundY - 54, w: 36, h: 54, minX: 6580, maxX: 7020, vx: 82, hp: 2, maxHp: 2, alive: true, phase: 0.6, flash: 0, drop: 'coin' }
+                ]);
+
+                const createPickups = () => ([
+                    { type: 'lance', x: 1680, y: groundY - 34, collected: false, phase: 0.2 },
+                    { type: 'wings', x: 2120, y: 182 - 34, collected: false, phase: 0.7 },
+                    { type: 'potion', x: 3110, y: 176 - 34, collected: false, phase: 1.2 },
+                    { type: 'axe', x: 4540, y: 180 - 34, collected: false, phase: 1.6 },
+                    { type: 'shield', x: 5130, y: 215 - 34, collected: false, phase: 2.1 },
+                    { type: 'golden', x: 5430, y: 168 - 34, collected: false, phase: 2.6 },
+                    { type: 'potion', x: 6620, y: 190 - 34, collected: false, phase: 3.1 }
+                ]);
+
+                const createCoins = () => {
+                    const list = [];
+                    for (let cx = 240; cx < worldLength - 1100; cx += 230) {
+                        const overGap = gaps.some(g => cx > g.x - 15 && cx < g.x + g.w + 15);
+                        list.push({ x: cx, y: overGap ? groundY - 122 : groundY - 46, r: 12, collected: false, phase: cx * 0.02 });
+                    }
+                    return list;
+                };
+
+                const createDragon = () => ({
+                    x: worldLength - 560,
+                    baseX: worldLength - 560,
+                    y: 132,
+                    baseY: 132,
+                    hp: 8,
+                    maxHp: 8,
+                    wingPhase: 0,
+                    breathTimer: 1.6,
+                    breathDuration: 0,
+                    swoopTimer: 4.5,
+                    swoopActive: 0,
+                    defeated: false,
+                    flashTimer: 0
+                });
+
+                const crocs = gaps.map((g, i) => ({
+                    x: g.x + g.w * 0.5,
+                    y: groundY + 46,
+                    baseX: g.x + g.w * 0.5,
+                    range: g.w * 0.25,
+                    dir: i % 2 === 0 ? 1 : -1,
+                    jawPhase: i * 1.4
+                }));
+
+                let players = [];
+                let p1 = null;
+                let p2 = null;
+                let platforms = [];
+                let barricades = [];
+                let enemies = [];
+                let pickups = [];
+                let coins = [];
+                let dragon = null;
+                let fireballs = [];
+                let sparks = [];
+                let swordTrails = [];
+                let popups = [];
+                let treasure = { x: worldLength - 190, y: groundY - 46, opened: false };
+
+                const inputP1 = { left: false, right: false, jump: false, attack: false };
+                const inputP2 = { left: false, right: false, jump: false, attack: false };
+
+                const resetWorldForTurn = (activeTurnIdx) => {
+                    gameOver = false;
+                    won = false;
+                    cameraX = 0;
+                    screenShake = 0;
+                    awaitingTurn2Start = false;
+                    inputP1.left = inputP1.right = inputP1.jump = inputP1.attack = false;
+                    inputP2.left = inputP2.right = inputP2.jump = inputP2.attack = false;
+
+                    const palette = activeTurnIdx === 1
+                        ? { capeTop: '#1f7a8c', capeBot: '#0d3b4c', trim: '#72efdd', plume: '#90e0ef' }
+                        : { capeTop: '#c43232', capeBot: '#5e1111', trim: '#e5b342', plume: '#ffd166' };
+
+                    players = [createPlayer(activeTurnIdx === 1 ? 2 : 1, 0, palette)];
+                    if (isCoop) {
+                        players.push(createPlayer(2, 54, { capeTop: '#1f7a8c', capeBot: '#0d3b4c', trim: '#72efdd', plume: '#90e0ef' }));
+                    }
+                    p1 = players[0];
+                    p2 = players[1] || null;
+
+                    platforms = createPlatforms();
+                    barricades = createBarricades();
+                    enemies = createEnemies();
+                    pickups = createPickups();
+                    coins = createCoins();
+                    dragon = createDragon();
+                    fireballs = [];
+                    sparks = [];
+                    swordTrails = [];
+                    popups = [];
+                    treasure = { x: worldLength - 190, y: groundY - 46, opened: false };
+
+                    const banner = document.getElementById('arc-turn-banner');
+                    if (banner) banner.classList.add('hidden');
+                    updateWeaponButtons();
+                };
+
+                const updateWeaponButtons = () => {
+                    if (!p1) return;
+                    const bSword = document.getElementById('wpn-sword');
+                    const bLance = document.getElementById('wpn-lance');
+                    const bAxe = document.getElementById('wpn-axe');
+                    if (bSword) bSword.classList.toggle('active', p1.currentWeapon === 'sword');
+                    if (bLance) {
+                        bLance.disabled = !p1.unlockedWeapons.lance;
+                        bLance.innerHTML = p1.unlockedWeapons.lance ? '2 🔱 LANCIA' : '2 🔱 LANCIA (🔒)';
+                        bLance.classList.toggle('active', p1.currentWeapon === 'lance');
+                    }
+                    if (bAxe) {
+                        bAxe.disabled = !p1.unlockedWeapons.axe;
+                        bAxe.innerHTML = p1.unlockedWeapons.axe ? '3 🪓 ASCIA' : '3 🪓 ASCIA (🔒)';
+                        bAxe.classList.toggle('active', p1.currentWeapon === 'axe');
+                    }
+                };
+
+                const selectWeaponFor = (pl, w) => {
+                    if (!pl || !pl.unlockedWeapons[w]) return;
+                    pl.currentWeapon = w;
+                    SoundFX.select();
+                    if (pl === p1) updateWeaponButtons();
+                    updateUI(`P${pl.id} ARMA: ${weaponSpecs[w].label}`);
+                };
+                this.arcadeSelectWeapon = (w) => selectWeaponFor(p1, w);
+
+                const duelBtn = document.getElementById('arc-duel-toggle');
+                if (duelBtn) {
+                    duelBtn.addEventListener('click', () => {
+                        friendlyFire = !friendlyFire;
+                        SoundFX.click();
+                        duelBtn.textContent = friendlyFire ? '⚔️ SFIDA P1/P2: ON' : '🤝 ALLEATI: ON';
+                        updateUI(friendlyFire ? 'MODALITÀ SFIDA ATTIVA!' : 'MODALITÀ ALLEATI ATTIVA!');
+                    });
+                }
+
+                const startTurn2Btn = document.getElementById('arc-start-turn2');
+                if (startTurn2Btn) {
+                    startTurn2Btn.addEventListener('click', () => {
+                        SoundFX.door();
+                        turnIndex = 1;
+                        resetWorldForTurn(1);
+                        updateUI('TURNO DEL GIOCATORE 2 INIZIATO! BUONA FORTUNA!');
+                    });
+                }
+
+                const clouds = [
+                    { x: 140, y: 58, w: 120, s: 0.14 },
+                    { x: 520, y: 84, w: 155, s: 0.12 },
+                    { x: 960, y: 52, w: 135, s: 0.16 },
+                    { x: 1420, y: 78, w: 170, s: 0.11 },
+                    { x: 1920, y: 62, w: 140, s: 0.15 }
+                ];
+                const torchPositions = [180, 820, 1480, 2120, 2760, 3420, 4120, 4880, 5620, 6360, 7120, 7820, 8380];
+                const bannerPositions = [1560, 2060, 2660, 3260, 4080, 4680, 5360, 6180, 7280, 8160];
+
+                const getZoneName = (px) => {
+                    if (px < 1650) return '🏰 ZONA 1: PONTE LEVATOIO';
+                    if (px < 3850) return '🧱 ZONA 2: MURA E TORRI';
+                    if (px < 6950) return '🏛️ ZONA 3: CORTILE INTERNO';
+                    return '🐉 ZONA 4: TERRAZZA DEL MASTIO';
+                };
+
+                const isOverGap = (px, pw) => {
+                    const center = px + pw * 0.5;
+                    return gaps.some(g => center > g.x + 8 && center < g.x + g.w - 8);
+                };
+
+                const spawnSparks = (x, y, color, count = 14) => {
+                    for (let i = 0; i < count; i++) {
+                        const ang = Math.random() * Math.PI * 2;
+                        const spd = 65 + Math.random() * 190;
+                        sparks.push({ x, y, vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd - 40, life: 0.35 + Math.random() * 0.35, maxLife: 0.7, color, size: 2.5 + Math.random() * 3.5 });
+                    }
+                };
+
+                const spawnPopup = (text, x, y, color = '#ffd166') => {
+                    popups.push({ text, x, y, vy: -48, life: 0.9, maxLife: 0.9, color });
+                };
+
+                const spawnPickup = (type, x, y) => {
+                    if (type === 'coin') coins.push({ x, y: y - 10, r: 12, collected: false, phase: time });
+                    else pickups.push({ type, x, y: y - 12, collected: false, phase: time });
+                };
+
+                const collectPickup = (pl, pk) => {
+                    pk.collected = true;
+                    SoundFX.powerup();
+                    spawnSparks(pk.x, pk.y, '#ffe885', 14);
+                    if (pk.type === 'potion') {
+                        pl.lives = Math.min(pl.maxLives, pl.lives + 1);
+                        pl.score += 100;
+                        spawnPopup('+1 ❤️', pk.x, pk.y - 12, '#ff6b6b');
+                        updateUI(`P${pl.id} POZIONE DI VITA!`);
+                    } else if (pk.type === 'shield') {
+                        pl.shieldActive = true;
+                        pl.score += 100;
+                        spawnPopup('SCUDO!', pk.x, pk.y - 12, '#90e0ef');
+                        updateUI(`P${pl.id} SCUDO D'ACCIAIO!`);
+                    } else if (pk.type === 'wings') {
+                        pl.wingTimer = 15;
+                        pl.score += 120;
+                        spawnPopup('DOPPIO SALTO!', pk.x, pk.y - 12, '#ffd166');
+                        updateUI(`P${pl.id} STIVALI ALATI!`);
+                    } else if (pk.type === 'golden') {
+                        pl.goldenTimer = 12;
+                        pl.shieldActive = true;
+                        pl.score += 250;
+                        spawnPopup('DORATO!', pk.x, pk.y - 12, '#ffe866');
+                        updateUI(`P${pl.id} CAVALIERE DORATO!`);
+                    } else if (pk.type === 'lance') {
+                        pl.unlockedWeapons.lance = true;
+                        selectWeaponFor(pl, 'lance');
+                        pl.score += 150;
+                    } else if (pk.type === 'axe') {
+                        pl.unlockedWeapons.axe = true;
+                        selectWeaponFor(pl, 'axe');
+                        pl.score += 180;
+                    }
+                };
+
+                const finishTurnOrGame = (didWin) => {
+                    if (isTurns) {
+                        turnResults[turnIndex] = { score: p1.score, won: didWin };
+                        if (turnIndex === 0) {
+                            awaitingTurn2Start = true;
+                            gameOver = false;
+                            won = false;
+                            SoundFX.fanfare();
+                            const banner = document.getElementById('arc-turn-banner');
+                            const txt = document.getElementById('arc-turn-text');
+                            if (banner && txt) {
+                                txt.textContent = `TURNO GIOCATORE 1 COMPLETATO! PUNTEGGIO P1: ${turnResults[0].score} — ORA TOCca AL GIOCATORE 2 (MONDO AZZERATO).`;
+                                banner.classList.remove('hidden');
+                            }
+                            updateUI('TURNO P1 REGISTRATO! PREMI "AVVIA PARTITA GIOCATORE 2".');
+                            return;
+                        }
+                    }
+                    gameOver = !didWin;
+                    won = didWin;
+                };
+
+                const updateUI = (msg) => {
+                    if (!p1) return;
+                    const z = document.getElementById('arc-zone');
+                    const s = document.getElementById('arc-score');
+                    const l = document.getElementById('arc-lives');
+                    const p = document.getElementById('arc-progress');
+                    const b = document.getElementById('arc-buffs');
+                    const st = document.getElementById('arc-status');
+                    const lead = isCoop && p2 ? (p1.x >= p2.x ? p1 : p2) : p1;
+                    if (z) z.textContent = (isTurns ? `TURNO P${turnIndex + 1} • ` : '') + getZoneName(lead.x);
+                    if (s) {
+                        if (isCoop && p2) s.textContent = `P1: ${p1.score} | P2: ${p2.score}`;
+                        else if (isTurns) s.textContent = `P${turnIndex + 1}: ${p1.score} (P1:${turnResults[0]?.score ?? '-'} | P2:${turnResults[1]?.score ?? '-'})`;
+                        else s.textContent = `PUNTI: ${p1.score}`;
+                    }
+                    if (l) {
+                        if (isCoop && p2) l.textContent = `P1:${'❤️'.repeat(Math.max(0, p1.lives))} P2:${'❤️'.repeat(Math.max(0, p2.lives))}`;
+                        else l.textContent = `P${p1.id}: ${'❤️'.repeat(Math.max(0, p1.lives))}`;
+                    }
+                    if (p) {
+                        const pct = Math.min(100, Math.max(0, Math.round((lead.x / (worldLength - 220)) * 100)));
+                        p.textContent = `DISTANZA: ${pct}%`;
+                    }
+                    if (b) {
+                        const active = [];
+                        if (p1.shieldActive) active.push(`P${p1.id}🛡️`);
+                        if (p1.wingTimer > 0) active.push(`P${p1.id}🪽${Math.ceil(p1.wingTimer)}S`);
+                        if (p1.goldenTimer > 0) active.push(`P${p1.id}✨${Math.ceil(p1.goldenTimer)}S`);
+                        if (p2 && p2.shieldActive) active.push('P2🛡️');
+                        if (p2 && p2.wingTimer > 0) active.push(`P2🪽${Math.ceil(p2.wingTimer)}S`);
+                        if (p2 && p2.goldenTimer > 0) active.push(`P2✨${Math.ceil(p2.goldenTimer)}S`);
+                        b.textContent = active.length ? active.join(' • ') : `SALTO SUI NEMICI ATTIVO • ${weaponSpecs[p1.currentWeapon].label}`;
+                    }
+                    if (st && msg) st.textContent = msg;
+                };
+
+                const hurtPlayer = (pl, msg) => {
+                    if (!pl.alive || pl.invulnTimer > 0 || gameOver || won || awaitingTurn2Start) return;
+                    if (pl.shieldActive) {
+                        pl.shieldActive = false;
+                        pl.invulnTimer = 0.9;
+                        screenShake = 6;
+                        SoundFX.sword();
+                        spawnSparks(pl.x + pl.w * 0.5, pl.y + pl.h * 0.5, '#ffd166', 18);
+                        spawnPopup('SCUDO!', pl.x + 18, pl.y - 10, '#90e0ef');
+                        updateUI(`P${pl.id} SCUDO HA ASSORBITO IL COLPO!`);
+                        return;
+                    }
+                    pl.lives--;
+                    pl.invulnTimer = 1.25;
+                    screenShake = 12;
+                    SoundFX.wrong();
+                    spawnSparks(pl.x + pl.w * 0.5, pl.y + pl.h * 0.5, '#d93838', 16);
+                    if (pl.lives <= 0) {
+                        pl.alive = false;
+                        if (isCoop && p2) {
+                            if (!p1.alive && !p2.alive) finishTurnOrGame(false);
+                            else updateUI(`P${pl.id} CADUTO! L'ALTRO CAVALIERE CONTINUA!`);
+                        } else {
+                            finishTurnOrGame(false);
+                            updateUI(`P${pl.id} CADUTO IN BATTAGLIA!`);
+                        }
+                    } else {
+                        updateUI(msg);
+                    }
+                };
+
+                const triggerAttack = (pl) => {
+                    if (!pl || !pl.alive || gameOver || won || awaitingTurn2Start) return;
+                    const spec = weaponSpecs[pl.currentWeapon];
+                    const speedMult = pl.goldenTimer > 0 ? 0.65 : 1;
+                    if (pl.attackCooldown <= 0) {
+                        pl.attackTimer = spec.duration;
+                        pl.attackCooldown = spec.cooldown * speedMult;
+                        SoundFX.sword();
+
+                        swordTrails.push({
+                            x: pl.x + pl.w * 0.5, y: pl.y + pl.h * 0.45,
+                            facing: pl.facing, reach: spec.reach, weapon: pl.currentWeapon,
+                            golden: pl.goldenTimer > 0, life: 0.22, maxLife: 0.22
+                        });
+
+                        const hitX = pl.facing === 1 ? pl.x + pl.w - 4 : pl.x - spec.reach + 4;
+                        const hitW = spec.reach;
+                        const hitY = pl.y - (pl.currentWeapon === 'axe' ? 16 : 6);
+                        const hitH = pl.h + (pl.currentWeapon === 'axe' ? 26 : 14);
+                        const dmg = spec.dmg + (pl.goldenTimer > 0 ? 1 : 0);
+
+                        if (isCoop && friendlyFire) {
+                            const other = pl.id === 1 ? p2 : p1;
+                            if (other && other.alive && hitX < other.x + other.w && hitX + hitW > other.x && hitY < other.y + other.h && hitY + hitH > other.y) {
+                                pl.score += 50;
+                                hurtPlayer(other, `DUELLO! P${pl.id} COLPISCE P${other.id}!`);
+                            }
+                        }
+
+                        barricades.forEach(b => {
+                            if (!b.broken) {
+                                const by = groundY - b.h;
+                                if (hitX < b.x + b.w && hitX + hitW > b.x && hitY < by + b.h && hitY + hitH > by) {
+                                    b.broken = true;
+                                    pl.score += 75;
+                                    screenShake = 6;
+                                    spawnSparks(b.x + b.w * 0.5, by + b.h * 0.5, '#d9a036', 14);
+                                    if (b.drop) spawnPickup(b.drop, b.x + b.w * 0.5, by);
+                                    SoundFX.correct();
+                                }
+                            }
+                        });
+
+                        enemies.forEach(en => {
+                            if (!en.alive) return;
+                            if (hitX < en.x + en.w && hitX + hitW > en.x && hitY < en.y + en.h && hitY + hitH > en.y) {
+                                en.hp -= dmg;
+                                en.flash = 0.2;
+                                screenShake = 5;
+                                spawnSparks(en.x + en.w * 0.5, en.y + en.h * 0.5, '#ffd166', 14);
+                                if (en.hp <= 0) {
+                                    en.alive = false;
+                                    const pts = en.type === 'skeleton' ? 150 : 100;
+                                    pl.score += pts;
+                                    spawnPopup(`+${pts}`, en.x + en.w * 0.5, en.y, '#ffd166');
+                                    SoundFX.correct();
+                                    if (en.drop) spawnPickup(en.drop, en.x + en.w * 0.5, en.y + en.h * 0.5);
+                                } else {
+                                    SoundFX.sword();
+                                }
+                            }
+                        });
+
+                        for (let i = fireballs.length - 1; i >= 0; i--) {
+                            const fb = fireballs[i];
+                            if (Math.abs(fb.x - (hitX + hitW * 0.5)) < hitW * 0.65 && Math.abs(fb.y - (pl.y + pl.h * 0.5)) < 58) {
+                                spawnSparks(fb.x, fb.y, '#ffd166', 16);
+                                fireballs.splice(i, 1);
+                                pl.score += 120;
+                                spawnPopup('DEVIATA! +120', fb.x, fb.y, '#ffe885');
+                                SoundFX.correct();
+                            }
+                        }
+
+                        if (!dragon.defeated) {
+                            const dHitX = hitX + hitW * 0.5;
+                            const dHitY = pl.y + pl.h * 0.4;
+                            const dx = (dragon.x + 65) - dHitX;
+                            const dy = (dragon.y + 52) - dHitY;
+                            if (Math.hypot(dx, dy) < 115 + spec.reach * 0.45) {
+                                dragon.hp -= dmg;
+                                dragon.flashTimer = 0.25;
+                                screenShake = 10;
+                                pl.score += 100;
+                                spawnSparks(dragon.x + 25, dragon.y + 58, '#ff6b35', 22);
+                                SoundFX.correct();
+                                if (dragon.hp <= 0) {
+                                    dragon.defeated = true;
+                                    pl.score += 800;
+                                    updateUI('DRAGO SCONFITTO! CORRI AL TESORO REALE!');
+                                }
+                            }
+                        }
+                    }
+                };
+
+                const bindBtn = (id, fnDown, fnUp) => {
+                    const el = document.getElementById(id);
+                    if (!el) return;
+                    el.addEventListener('pointerdown', (e) => { e.preventDefault(); fnDown(); });
+                    el.addEventListener('pointerup', (e) => { e.preventDefault(); fnUp(); });
+                    el.addEventListener('pointerleave', fnUp);
+                    el.addEventListener('pointercancel', fnUp);
+                };
+                if (isCoop) {
+                    bindBtn('arc-left', () => { inputP1.left = true; }, () => { inputP1.left = false; });
+                    bindBtn('arc-right', () => { inputP1.right = true; }, () => { inputP1.right = false; });
+                    bindBtn('arc-jump', () => { if (!inputP1.jump && p1) p1.jumpConsumed = false; inputP1.jump = true; }, () => { inputP1.jump = false; });
+                    bindBtn('arc-attack', () => { inputP1.attack = true; triggerAttack(p1); }, () => { inputP1.attack = false; });
+
+                    bindBtn('p2-left', () => { inputP2.left = true; }, () => { inputP2.left = false; });
+                    bindBtn('p2-right', () => { inputP2.right = true; }, () => { inputP2.right = false; });
+                    bindBtn('p2-jump', () => { if (!inputP2.jump && p2) p2.jumpConsumed = false; inputP2.jump = true; }, () => { inputP2.jump = false; });
+                    bindBtn('p2-attack', () => { inputP2.attack = true; triggerAttack(p2); }, () => { inputP2.attack = false; });
+                } else {
+                    bindBtn('arc-left', () => { inputP1.left = true; }, () => { inputP1.left = false; });
+                    bindBtn('arc-right', () => { inputP1.right = true; }, () => { inputP1.right = false; });
+                    bindBtn('arc-jump', () => { if (!inputP1.jump && p1) p1.jumpConsumed = false; inputP1.jump = true; }, () => { inputP1.jump = false; });
+                    bindBtn('arc-attack', () => { inputP1.attack = true; triggerAttack(p1); }, () => { inputP1.attack = false; });
+                }
+
+                this.arcadeKeyDownHandler = (e) => {
+                    if (isCoop && p2) {
+                        if (e.key === 'a' || e.key === 'A') inputP1.left = true;
+                        if (e.key === 'd' || e.key === 'D') inputP1.right = true;
+                        if (e.key === 'w' || e.key === 'W') { if (!inputP1.jump) p1.jumpConsumed = false; inputP1.jump = true; }
+                        if (e.key === 'f' || e.key === 'F') { inputP1.attack = true; triggerAttack(p1); }
+                        if (e.key === '1') selectWeaponFor(p1, 'sword');
+                        if (e.key === '2') selectWeaponFor(p1, 'lance');
+                        if (e.key === '3') selectWeaponFor(p1, 'axe');
+
+                        if (e.key === 'ArrowLeft') { e.preventDefault(); inputP2.left = true; }
+                        if (e.key === 'ArrowRight') { e.preventDefault(); inputP2.right = true; }
+                        if (e.key === 'ArrowUp') { e.preventDefault(); if (!inputP2.jump) p2.jumpConsumed = false; inputP2.jump = true; }
+                        if (e.key === 'Enter' || e.key === '/') { e.preventDefault(); inputP2.attack = true; triggerAttack(p2); }
+                        if (e.key === '7') selectWeaponFor(p2, 'sword');
+                        if (e.key === '8') selectWeaponFor(p2, 'lance');
+                        if (e.key === '9') selectWeaponFor(p2, 'axe');
+                    } else {
+                        if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') inputP1.left = true;
+                        if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') inputP1.right = true;
+                        if (e.key === 'ArrowUp' || e.key === 'w' || e.key === 'W' || e.key === ' ') {
+                            if (e.key === ' ') e.preventDefault();
+                            if (!inputP1.jump && p1) p1.jumpConsumed = false;
+                            inputP1.jump = true;
+                        }
+                        if (e.key === 'f' || e.key === 'F' || e.key === 'Shift') { inputP1.attack = true; triggerAttack(p1); }
+                        if (e.key === '1') selectWeaponFor(p1, 'sword');
+                        if (e.key === '2') selectWeaponFor(p1, 'lance');
+                        if (e.key === '3') selectWeaponFor(p1, 'axe');
+                    }
+                };
+                this.arcadeKeyUpHandler = (e) => {
+                    if (isCoop && p2) {
+                        if (e.key === 'a' || e.key === 'A') inputP1.left = false;
+                        if (e.key === 'd' || e.key === 'D') inputP1.right = false;
+                        if (e.key === 'w' || e.key === 'W') inputP1.jump = false;
+                        if (e.key === 'f' || e.key === 'F') inputP1.attack = false;
+                        if (e.key === 'ArrowLeft') inputP2.left = false;
+                        if (e.key === 'ArrowRight') inputP2.right = false;
+                        if (e.key === 'ArrowUp') inputP2.jump = false;
+                        if (e.key === 'Enter' || e.key === '/') inputP2.attack = false;
+                    } else {
+                        if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') inputP1.left = false;
+                        if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') inputP1.right = false;
+                        if (e.key === 'ArrowUp' || e.key === 'w' || e.key === 'W' || e.key === ' ') inputP1.jump = false;
+                        if (e.key === 'f' || e.key === 'F' || e.key === 'Shift') inputP1.attack = false;
+                    }
+                };
+                window.addEventListener('keydown', this.arcadeKeyDownHandler);
+                window.addEventListener('keyup', this.arcadeKeyUpHandler);
+
+                resetWorldForTurn(0);
+
+                const drawEnvironment = (camX) => {
+                    const skyGrad = ctx.createLinearGradient(0, 0, 0, groundY + 20);
+                    if (camX > 6500) { skyGrad.addColorStop(0, '#1a0e19'); skyGrad.addColorStop(0.42, '#69211b'); skyGrad.addColorStop(0.8, '#c95322'); skyGrad.addColorStop(1, '#f4ae49'); }
+                    else if (camX > 3600) { skyGrad.addColorStop(0, '#221828'); skyGrad.addColorStop(0.45, '#593332'); skyGrad.addColorStop(0.8, '#ba7238'); skyGrad.addColorStop(1, '#f0be6e'); }
+                    else { skyGrad.addColorStop(0, '#1e1624'); skyGrad.addColorStop(0.38, '#5c2d2a'); skyGrad.addColorStop(0.76, '#c76b2a'); skyGrad.addColorStop(1, '#f4be5e'); }
+                    ctx.fillStyle = skyGrad;
+                    ctx.fillRect(0, 0, virtualW, groundY + 24);
+
+                    const sunX = 760 - (camX * 0.025) % 420;
+                    const sunGrad = ctx.createRadialGradient(sunX, 108, 12, sunX, 108, 145);
+                    sunGrad.addColorStop(0, 'rgba(255, 245, 190, 0.92)'); sunGrad.addColorStop(0.35, 'rgba(255, 184, 77, 0.42)'); sunGrad.addColorStop(1, 'rgba(255, 140, 50, 0)');
+                    ctx.fillStyle = sunGrad; ctx.beginPath(); ctx.arc(sunX, 108, 145, 0, Math.PI * 2); ctx.fill();
+
+                    ctx.fillStyle = 'rgba(255, 224, 185, 0.22)';
+                    clouds.forEach(cl => {
+                        const cx = ((cl.x - camX * cl.s) % (virtualW + 260) + (virtualW + 260)) % (virtualW + 260) - 130;
+                        ctx.beginPath(); ctx.ellipse(cx, cl.y, cl.w * 0.5, 18, 0, 0, Math.PI * 2); ctx.ellipse(cx + cl.w * 0.22, cl.y + 5, cl.w * 0.3, 14, 0, 0, Math.PI * 2); ctx.fill();
+                    });
+
+                    ctx.fillStyle = '#3b2b38';
+                    ctx.beginPath(); ctx.moveTo(0, groundY);
+                    for (let x = 0; x <= virtualW + 120; x += 120) {
+                        const wx = x + camX * 0.12;
+                        ctx.lineTo(x, 172 + Math.sin(wx * 0.0055) * 44 + Math.cos(wx * 0.012) * 20);
+                    }
+                    ctx.lineTo(virtualW, groundY); ctx.closePath(); ctx.fill();
+
+                    const castleSpan = 480;
+                    const firstCastle = Math.floor((camX * 0.25) / castleSpan) - 1;
+                    for (let t = firstCastle; t < firstCastle + 4; t++) {
+                        const tx = t * castleSpan - camX * 0.25;
+                        ctx.fillStyle = '#2f2223';
+                        ctx.fillRect(tx + 75, 215, 260, groundY - 215);
+                        for (let mx = 75; mx < 335; mx += 26) ctx.fillRect(tx + mx, 201, 14, 15);
+                        ctx.fillRect(tx + 28, 150, 56, groundY - 150);
+                        ctx.fillRect(tx + 170, 108, 72, groundY - 108);
+                        ctx.fillRect(tx + 324, 162, 52, groundY - 162);
+                        ctx.fillStyle = '#732622';
+                        ctx.beginPath(); ctx.moveTo(tx + 22, 150); ctx.lineTo(tx + 56, 108); ctx.lineTo(tx + 90, 150); ctx.closePath(); ctx.fill();
+                        ctx.beginPath(); ctx.moveTo(tx + 162, 108); ctx.lineTo(tx + 206, 56); ctx.lineTo(tx + 250, 108); ctx.closePath(); ctx.fill();
+                        ctx.beginPath(); ctx.moveTo(tx + 318, 162); ctx.lineTo(tx + 350, 122); ctx.lineTo(tx + 382, 162); ctx.closePath(); ctx.fill();
+                        ctx.fillStyle = 'rgba(255, 212, 102, 0.55)';
+                        ctx.fillRect(tx + 50, 178, 10, 16); ctx.fillRect(tx + 200, 140, 12, 20); ctx.fillRect(tx + 344, 188, 10, 16);
+                    }
+
+                    ctx.fillStyle = '#27472c';
+                    for (let x = -40; x < virtualW + 80; x += 72) {
+                        const bx = x - (camX * 0.42) % 72;
+                        ctx.beginPath(); ctx.arc(bx, groundY - 2, 24, Math.PI, 0); ctx.fill();
+                    }
+                };
+
+                const drawMoatWater = (camX) => {
+                    const waterTop = groundY + 18;
+                    const waterGrad = ctx.createLinearGradient(0, waterTop, 0, virtualH);
+                    waterGrad.addColorStop(0, '#16758f'); waterGrad.addColorStop(0.55, '#0e4d63'); waterGrad.addColorStop(1, '#082c3a');
+                    ctx.fillStyle = waterGrad; ctx.fillRect(0, waterTop, virtualW, virtualH - waterTop);
+                    ctx.strokeStyle = 'rgba(188, 244, 255, 0.34)'; ctx.lineWidth = 2;
+                    for (let row = 0; row < 4; row++) {
+                        const ry = waterTop + 14 + row * 19;
+                        ctx.beginPath();
+                        for (let x = 0; x <= virtualW; x += 24) {
+                            const wave = Math.sin((x + camX * 0.7) * 0.045 + time * 3.4 + row * 1.3) * 3.5;
+                            if (x === 0) ctx.moveTo(x, ry + wave); else ctx.lineTo(x, ry + wave);
+                        }
+                        ctx.stroke();
+                    }
+                };
+
+                const drawKnight = (k) => {
+                    if (!k.alive) return;
+                    ctx.save();
+                    if (k.invulnTimer > 0 && Math.floor(time * 18) % 2 === 0) ctx.globalAlpha = 0.45;
+                    const cx = k.x + k.w * 0.5;
+                    const cy = k.y + k.h * 0.5;
+                    const isGold = k.goldenTimer > 0;
+                    if (k.onGround) { ctx.fillStyle = 'rgba(0, 0, 0, 0.36)'; ctx.beginPath(); ctx.ellipse(cx, groundY + 1, 20, 5.5, 0, 0, Math.PI * 2); ctx.fill(); }
+                    if (isGold) {
+                        const gAura = ctx.createRadialGradient(cx, cy, 8, cx, cy, 46);
+                        gAura.addColorStop(0, 'rgba(255, 242, 130, 0.55)'); gAura.addColorStop(1, 'rgba(255, 196, 30, 0)');
+                        ctx.fillStyle = gAura; ctx.beginPath(); ctx.arc(cx, cy, 46, 0, Math.PI * 2); ctx.fill();
+                    } else if (k.shieldActive) {
+                        ctx.strokeStyle = 'rgba(130, 224, 255, 0.78)'; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(cx, cy, 38, 0, Math.PI * 2); ctx.stroke();
+                    }
+                    ctx.translate(cx, cy); ctx.scale(k.facing, 1);
+
+                    const capeWave = Math.sin(k.walkPhase * 1.4) * 5 + (Math.abs(k.vx) > 10 ? -6 : 0);
+                    const capeGrad = ctx.createLinearGradient(-28, -14, 0, 24);
+                    capeGrad.addColorStop(0, isGold ? '#ffe066' : k.palette.capeTop); capeGrad.addColorStop(1, isGold ? '#b87d14' : k.palette.capeBot);
+                    ctx.fillStyle = capeGrad;
+                    ctx.beginPath(); ctx.moveTo(-4, -14); ctx.quadraticCurveTo(-24, -4 + capeWave, -29, 22 + capeWave * 0.6); ctx.lineTo(-4, 16); ctx.closePath(); ctx.fill();
+
+                    const legSwing = k.onGround ? Math.sin(k.walkPhase) * 8 : 6;
+                    ctx.fillStyle = isGold ? '#c88d1e' : '#5a6675'; ctx.fillRect(-11 + legSwing * 0.5, 10, 9, 19);
+                    ctx.fillStyle = isGold ? '#d9a036' : '#6c7785'; ctx.fillRect(2 - legSwing * 0.5, 10, 9, 19);
+                    ctx.fillStyle = '#333a44'; ctx.fillRect(-12 + legSwing * 0.5, 25, 11, 6); ctx.fillRect(1 - legSwing * 0.5, 25, 11, 6);
+
+                    const gradArmor = ctx.createLinearGradient(-15, -18, 15, 16);
+                    gradArmor.addColorStop(0, isGold ? '#fff5b8' : '#e6eef7'); gradArmor.addColorStop(0.45, isGold ? '#e0a932' : '#8a96a6'); gradArmor.addColorStop(1, isGold ? '#8c5a00' : '#3d4550');
+                    ctx.fillStyle = gradArmor; ctx.beginPath(); ctx.roundRect(-14, -16, 28, 30, 5); ctx.fill();
+                    ctx.strokeStyle = k.palette.trim; ctx.lineWidth = 2.2; ctx.stroke();
+                    ctx.fillStyle = k.palette.trim; ctx.fillRect(-13, 6, 26, 4);
+
+                    const helmGrad = ctx.createLinearGradient(-12, -35, 12, -14);
+                    helmGrad.addColorStop(0, isGold ? '#fff7c2' : '#eef5fc'); helmGrad.addColorStop(0.6, isGold ? '#e5b342' : '#9ba8b8'); helmGrad.addColorStop(1, isGold ? '#9c680a' : '#495361');
+                    ctx.fillStyle = helmGrad; ctx.beginPath(); ctx.arc(0, -23, 12, Math.PI, 0); ctx.lineTo(12, -14); ctx.lineTo(-12, -14); ctx.closePath(); ctx.fill();
+                    ctx.strokeStyle = k.palette.trim; ctx.lineWidth = 1.8; ctx.stroke();
+                    ctx.fillStyle = '#1b2028'; ctx.fillRect(-2, -22, 12, 4);
+                    ctx.fillStyle = k.palette.plume; ctx.beginPath(); ctx.moveTo(-4, -33); ctx.quadraticCurveTo(-18, -45, -22, -29); ctx.closePath(); ctx.fill();
+
+                    ctx.save(); ctx.scale(k.facing, 1);
+                    ctx.font = 'bold 11px Verdana'; ctx.textAlign = 'center'; ctx.fillStyle = k.palette.plume;
+                    ctx.fillText(`P${k.id}`, 0, -42);
+                    ctx.restore();
+
+                    ctx.save();
+                    const spec = weaponSpecs[k.currentWeapon];
+                    const prog = k.attackTimer > 0 ? 1 - k.attackTimer / spec.duration : 0;
+                    if (k.currentWeapon === 'lance') {
+                        const thrust = k.attackTimer > 0 ? Math.sin(prog * Math.PI) * 32 : 0;
+                        ctx.translate(10 + thrust, 2);
+                        ctx.fillStyle = '#73421c'; ctx.fillRect(-10, -2.5, 62, 5);
+                        ctx.fillStyle = isGold ? '#ffe885' : '#dce8f5';
+                        ctx.beginPath(); ctx.moveTo(52, -7); ctx.lineTo(74, 0); ctx.lineTo(52, 7); ctx.closePath(); ctx.fill();
+                    } else if (k.currentWeapon === 'axe') {
+                        const swing = k.attackTimer > 0 ? Math.sin(prog * Math.PI) * 1.65 - 0.8 : -0.45;
+                        ctx.translate(12, -2); ctx.rotate(swing);
+                        ctx.fillStyle = '#6e431f'; ctx.fillRect(0, -2.5, 42, 5);
+                        ctx.fillStyle = isGold ? '#ffe885' : '#cfdbe8';
+                        ctx.beginPath(); ctx.moveTo(30, -16); ctx.quadraticCurveTo(50, -4, 44, 15); ctx.lineTo(28, 12); ctx.closePath(); ctx.fill();
+                    } else {
+                        const swingAngle = k.attackTimer > 0 ? Math.sin(prog * Math.PI) * 1.45 - 0.5 : -0.35;
+                        ctx.translate(12, -2); ctx.rotate(swingAngle);
+                        ctx.fillStyle = '#f0bc4d'; ctx.fillRect(-2, -10, 6, 20);
+                        const bladeGrad = ctx.createLinearGradient(4, -3, 44, 3);
+                        bladeGrad.addColorStop(0, '#ffffff'); bladeGrad.addColorStop(0.6, isGold ? '#ffe885' : '#cfe0f0'); bladeGrad.addColorStop(1, isGold ? '#d9a036' : '#8fa3b8');
+                        ctx.fillStyle = bladeGrad; ctx.beginPath(); ctx.moveTo(4, -3.5); ctx.lineTo(45, 0); ctx.lineTo(4, 3.5); ctx.closePath(); ctx.fill();
+                    }
+                    ctx.restore();
+                    ctx.restore();
+                };
+
+                const drawCrocodile = (c) => {
+                    ctx.save(); ctx.translate(c.x, c.y); ctx.scale(c.dir, 1);
+                    const jawOpen = Math.max(0, Math.sin(c.jawPhase)) * 12;
+                    ctx.fillStyle = 'rgba(4, 24, 34, 0.42)'; ctx.beginPath(); ctx.ellipse(-4, 13, 46, 7, 0, 0, Math.PI * 2); ctx.fill();
+                    ctx.fillStyle = '#245c34'; ctx.beginPath(); ctx.moveTo(-34, -4); ctx.lineTo(-58, -13); ctx.lineTo(-48, 8); ctx.closePath(); ctx.fill();
+                    const bodyGrad = ctx.createLinearGradient(0, -14, 0, 12);
+                    bodyGrad.addColorStop(0, '#55ad6a'); bodyGrad.addColorStop(0.65, '#337d47'); bodyGrad.addColorStop(1, '#1e4d2b');
+                    ctx.fillStyle = bodyGrad; ctx.beginPath(); ctx.roundRect(-36, -13, 56, 24, 9); ctx.fill();
+                    ctx.fillStyle = '#89d499';
+                    for (let sx = -28; sx <= 6; sx += 11) { ctx.beginPath(); ctx.moveTo(sx, -13); ctx.lineTo(sx + 4, -19); ctx.lineTo(sx + 8, -13); ctx.closePath(); ctx.fill(); }
+                    ctx.fillStyle = '#6e161d'; ctx.fillRect(14, -4 - jawOpen * 0.35, 22, 8 + jawOpen * 0.5);
+                    ctx.fillStyle = '#255c34'; ctx.beginPath(); ctx.roundRect(10, 1 + jawOpen * 0.35, 30, 10, 4); ctx.fill();
+                    ctx.fillStyle = '#48a360'; ctx.beginPath(); ctx.roundRect(10, -14 - jawOpen * 0.65, 32, 13, 5); ctx.fill();
+                    ctx.fillStyle = '#fff9e6';
+                    for (let tx = 16; tx <= 34; tx += 6) { ctx.fillRect(tx, -2 - jawOpen * 0.55, 3, 5.5); ctx.fillRect(tx + 2, 1 + jawOpen * 0.35, 3, 4.5); }
+                    ctx.fillStyle = '#ffe066'; ctx.beginPath(); ctx.arc(16, -13 - jawOpen * 0.5, 4.2, 0, Math.PI * 2); ctx.fill();
+                    ctx.fillStyle = '#111'; ctx.fillRect(16, -14 - jawOpen * 0.5, 2.2, 3.2);
+                    ctx.restore();
+                };
+
+                const drawDragon = (d) => {
+                    ctx.save(); ctx.translate(d.x, d.y);
+                    if (d.defeated) { ctx.globalAlpha = 0.35; ctx.translate(0, 80); ctx.rotate(0.45); }
+                    if (!d.defeated) {
+                        const aura = ctx.createRadialGradient(52, 48, 12, 52, 48, 118);
+                        aura.addColorStop(0, d.breathDuration > 0 ? 'rgba(255, 195, 65, 0.42)' : 'rgba(255, 95, 35, 0.22)'); aura.addColorStop(1, 'rgba(255, 60, 0, 0)');
+                        ctx.fillStyle = aura; ctx.beginPath(); ctx.arc(52, 48, 118, 0, Math.PI * 2); ctx.fill();
+                    }
+                    const wingY = Math.sin(d.wingPhase) * 28;
+                    const wingGrad = ctx.createLinearGradient(10, -60 + wingY, 110, 28);
+                    wingGrad.addColorStop(0, d.flashTimer > 0 ? '#ffe680' : '#b82929'); wingGrad.addColorStop(1, '#4f1014');
+                    ctx.fillStyle = wingGrad; ctx.beginPath(); ctx.moveTo(45, 25); ctx.quadraticCurveTo(10, -45 + wingY, 92, -55 + wingY); ctx.lineTo(108, 22); ctx.closePath(); ctx.fill();
+                    ctx.strokeStyle = '#d9a036'; ctx.lineWidth = 2; ctx.stroke();
+                    const bodyGrad = ctx.createRadialGradient(74, 46, 8, 78, 52, 62);
+                    bodyGrad.addColorStop(0, d.flashTimer > 0 ? '#fff2a6' : '#d94136'); bodyGrad.addColorStop(0.65, '#8c1d1d'); bodyGrad.addColorStop(1, '#3d0b0e');
+                    ctx.fillStyle = bodyGrad; ctx.beginPath(); ctx.ellipse(78, 52, 54, 30, -0.15, 0, Math.PI * 2); ctx.fill();
+                    ctx.fillStyle = '#e5b342';
+                    for (let i = 0; i < 4; i++) { ctx.beginPath(); ctx.arc(38 + i * 11, 62 - i * 2, 4.5, 0, Math.PI); ctx.fill(); }
+                    ctx.fillStyle = d.flashTimer > 0 ? '#ffe680' : '#b32828';
+                    ctx.beginPath(); ctx.moveTo(35, 35); ctx.lineTo(-16, 22); ctx.lineTo(-23, 43); ctx.lineTo(15, 58); ctx.closePath(); ctx.fill();
+                    ctx.fillStyle = '#f0bc4d'; ctx.beginPath(); ctx.moveTo(25, 26); ctx.lineTo(44, -6); ctx.lineTo(36, 30); ctx.closePath(); ctx.fill();
+                    ctx.fillStyle = d.breathDuration > 0 ? '#fff7b2' : '#ffaa1d'; ctx.beginPath(); ctx.arc(8, 34, 5.2, 0, Math.PI * 2); ctx.fill();
+                    if (!d.defeated && d.breathDuration > 0) {
+                        const flameGrad = ctx.createLinearGradient(-16, 40, -135, 44);
+                        flameGrad.addColorStop(0, '#fff9c4'); flameGrad.addColorStop(0.45, '#ff8800'); flameGrad.addColorStop(1, 'rgba(217, 4, 41, 0)');
+                        ctx.fillStyle = flameGrad; ctx.beginPath(); ctx.moveTo(-18, 35); ctx.lineTo(-132, 16 + Math.sin(time * 28) * 10); ctx.lineTo(-124, 62 + Math.cos(time * 24) * 10); ctx.lineTo(-18, 49); ctx.closePath(); ctx.fill();
+                    }
+                    if (!d.defeated) {
+                        ctx.fillStyle = 'rgba(0,0,0,0.72)'; ctx.fillRect(10, -24, 110, 11);
+                        ctx.fillStyle = '#ff4d36'; ctx.fillRect(12, -22, Math.max(0, (d.hp / d.maxHp) * 106), 7);
+                        ctx.strokeStyle = '#ffd166'; ctx.lineWidth = 1.2; ctx.strokeRect(10, -24, 110, 11);
+                    }
+                    ctx.restore();
+                };
+
+                const drawEnemy = (en) => {
+                    if (!en.alive) return;
+                    ctx.save(); ctx.translate(en.x + en.w * 0.5, en.y + en.h * 0.5);
+                    if (en.vx < 0) ctx.scale(-1, 1);
+                    if (en.type === 'goblin') {
+                        const bob = Math.sin(en.phase * 10) * 3;
+                        ctx.fillStyle = en.flash > 0 ? '#fff2a6' : '#4e8a38'; ctx.beginPath(); ctx.roundRect(-12, -10 + bob, 24, 24, 6); ctx.fill();
+                        ctx.fillStyle = '#2d521e'; ctx.fillRect(-10, 12, 8, 8); ctx.fillRect(2, 12, 8, 8);
+                        ctx.fillStyle = '#ffdd57'; ctx.beginPath(); ctx.arc(5, -4 + bob, 3, 0, Math.PI * 2); ctx.fill();
+                        ctx.fillStyle = '#8d5524'; ctx.fillRect(10, -4 + bob, 14, 4);
+                    } else if (en.type === 'skeleton') {
+                        const step = Math.sin(en.phase * 7) * 5;
+                        ctx.fillStyle = en.flash > 0 ? '#fff2a6' : '#e6dfd3'; ctx.beginPath(); ctx.arc(0, -16, 10, 0, Math.PI * 2); ctx.fill();
+                        ctx.fillStyle = '#222'; ctx.fillRect(2, -18, 4, 4);
+                        ctx.fillStyle = en.flash > 0 ? '#fff2a6' : '#cfc5b4'; ctx.fillRect(-9, -6, 18, 22);
+                        ctx.fillRect(-8 + step * 0.4, 16, 6, 11); ctx.fillRect(2 - step * 0.4, 16, 6, 11);
+                        ctx.fillStyle = '#6b4e31'; ctx.fillRect(8, -8, 10, 22); ctx.strokeStyle = '#d9a036'; ctx.lineWidth = 1.5; ctx.strokeRect(8, -8, 10, 22);
+                    } else if (en.type === 'crow') {
+                        const flap = Math.sin(en.phase * 14) * 12;
+                        ctx.fillStyle = en.flash > 0 ? '#fff2a6' : '#2a2233'; ctx.beginPath(); ctx.ellipse(0, 0, 16, 9, 0, 0, Math.PI * 2); ctx.fill();
+                        ctx.beginPath(); ctx.moveTo(-4, 0); ctx.lineTo(-14, -14 + flap); ctx.lineTo(10, -2); ctx.closePath(); ctx.fill();
+                        ctx.fillStyle = '#f4a261'; ctx.beginPath(); ctx.moveTo(14, -2); ctx.lineTo(24, 1); ctx.lineTo(14, 4); ctx.closePath(); ctx.fill();
+                    }
+                    ctx.restore();
+                    if (en.maxHp > 1) {
+                        ctx.fillStyle = 'rgba(0,0,0,0.7)'; ctx.fillRect(en.x, en.y - 10, en.w, 6);
+                        ctx.fillStyle = '#ff6b6b'; ctx.fillRect(en.x + 1, en.y - 9, (en.hp / en.maxHp) * (en.w - 2), 4);
+                    }
+                };
+
+                const loop = (now) => {
+                    if (!document.getElementById('arcadeCanvas')) return;
+                    const dt = Math.min(0.05, (now - lastTime) / 1000);
+                    lastTime = now;
+                    time += dt;
+
+                    const scaleX = canvas.width / virtualW;
+                    const scaleY = canvas.height / virtualH;
+                    ctx.clearRect(0, 0, canvas.width, canvas.height);
+                    ctx.save(); ctx.scale(scaleX, scaleY);
+
+                    if (screenShake > 0) {
+                        ctx.translate((Math.random() - 0.5) * screenShake, (Math.random() - 0.5) * screenShake);
+                        screenShake = Math.max(0, screenShake - dt * 28);
+                    }
+
+                    platforms.forEach(pl => {
+                        if (pl.type === 'moving') {
+                            pl.phase += dt * pl.speed;
+                            pl.x = pl.baseX + Math.sin(pl.phase) * pl.range;
+                        }
+                    });
+
+                    if (!awaitingTurn2Start && !gameOver && !won) {
+                        const activePlayers = isCoop ? players : [p1];
+
+                        activePlayers.forEach(pl => {
+                            if (!pl.alive) return;
+                            const inp = (isCoop && pl.id === 2) ? inputP2 : inputP1;
+
+                            if (pl.wingTimer > 0) pl.wingTimer = Math.max(0, pl.wingTimer - dt);
+                            if (pl.goldenTimer > 0) pl.goldenTimer = Math.max(0, pl.goldenTimer - dt);
+
+                            pl.vx = 0;
+                            const speed = (pl.wingTimer > 0 ? 315 : 260) * (pl.goldenTimer > 0 ? 1.1 : 1);
+                            if (inp.left) { pl.vx = -speed; pl.facing = -1; }
+                            if (inp.right) { pl.vx = speed; pl.facing = 1; }
+
+                            if (inp.jump && !pl.jumpConsumed && pl.jumpsLeft > 0) {
+                                pl.vy = pl.wingTimer > 0 ? -575 : -540;
+                                pl.onGround = false;
+                                pl.jumpsLeft--;
+                                pl.jumpConsumed = true;
+                                SoundFX.select();
+                            }
+
+                            const prevBottom = pl.y + pl.h;
+                            pl.x += pl.vx * dt;
+                            pl.vy += 1260 * dt;
+                            pl.y += pl.vy * dt;
+
+                            if (Math.abs(pl.vx) > 5 && pl.onGround) pl.walkPhase += dt * 13;
+                            if (pl.attackTimer > 0) pl.attackTimer = Math.max(0, pl.attackTimer - dt);
+                            if (pl.attackCooldown > 0) pl.attackCooldown = Math.max(0, pl.attackCooldown - dt);
+                            if (pl.invulnTimer > 0) pl.invulnTimer = Math.max(0, pl.invulnTimer - dt);
+
+                            pl.x = Math.max(20, Math.min(worldLength - 110, pl.x));
+
+                            let landed = false;
+                            platforms.forEach(platform => {
+                                if (pl.vy >= 0 && pl.x + pl.w > platform.x + 4 && pl.x < platform.x + platform.w - 4 && prevBottom <= platform.y + 10 && pl.y + pl.h >= platform.y) {
+                                    pl.y = platform.y - pl.h;
+                                    pl.vy = 0;
+                                    landed = true;
+                                }
+                            });
+
+                            const overGap = isOverGap(pl.x, pl.w);
+                            if (!landed && !overGap && pl.y + pl.h >= groundY && pl.y + pl.h <= groundY + 34 && pl.vy >= 0) {
+                                pl.y = groundY - pl.h;
+                                pl.vy = 0;
+                                landed = true;
+                            }
+                            pl.onGround = landed;
+                            if (landed) pl.jumpsLeft = pl.wingTimer > 0 ? 2 : 1;
+
+                            barricades.forEach(b => {
+                                if (!b.broken) {
+                                    const by = groundY - b.h;
+                                    if (pl.x + pl.w > b.x + 4 && pl.x < b.x + b.w - 4 && pl.y + pl.h > by + 6) {
+                                        if (pl.goldenTimer > 0) {
+                                            b.broken = true;
+                                            pl.score += 75;
+                                            spawnSparks(b.x + b.w * 0.5, by + b.h * 0.5, '#ffe885', 14);
+                                            if (b.drop) spawnPickup(b.drop, b.x + b.w * 0.5, by);
+                                        } else {
+                                            pl.x = Math.min(pl.x, b.x - pl.w);
+                                            hurtPlayer(pl, `P${pl.id} BARRICATA!`);
+                                        }
+                                    }
+                                }
+                            });
+
+                            if (pl.y > virtualH + 30) {
+                                pl.x = Math.max(80, pl.x - 190);
+                                pl.y = groundY - 90;
+                                pl.vy = -120;
+                                hurtPlayer(pl, `P${pl.id} CADUTO NEL FOSSATO!`);
+                            }
+
+                            coins.forEach(c => {
+                                if (!c.collected && Math.hypot((pl.x + pl.w * 0.5) - c.x, (pl.y + pl.h * 0.5) - c.y) < 34) {
+                                    c.collected = true;
+                                    pl.score += 50;
+                                    spawnSparks(c.x, c.y, '#ffd166', 10);
+                                    SoundFX.correct();
+                                }
+                            });
+
+                            pickups.forEach(pk => {
+                                if (!pk.collected && Math.hypot((pl.x + pl.w * 0.5) - pk.x, (pl.y + pl.h * 0.5) - pk.y) < 38) {
+                                    collectPickup(pl, pk);
+                                }
+                            });
+
+                            enemies.forEach(en => {
+                                if (!en.alive) return;
+                                const overlapX = pl.x + pl.w > en.x + 4 && pl.x < en.x + en.w - 4;
+                                const overlapY = pl.y + pl.h > en.y + 2 && pl.y < en.y + en.h - 2;
+                                if (overlapX && overlapY) {
+                                    const isStomp = pl.vy > 0 && prevBottom <= en.y + en.h * 0.58;
+                                    if (isStomp) {
+                                        pl.vy = -450;
+                                        pl.onGround = false;
+                                        pl.jumpsLeft = pl.wingTimer > 0 ? 2 : 1;
+                                        en.hp -= (pl.goldenTimer > 0 ? 2 : 1);
+                                        en.flash = 0.22;
+                                        screenShake = 5;
+                                        spawnSparks(en.x + en.w * 0.5, en.y, '#ffe885', 14);
+                                        SoundFX.correct();
+                                        if (en.hp <= 0) {
+                                            en.alive = false;
+                                            const pts = en.type === 'skeleton' ? 160 : 120;
+                                            pl.score += pts;
+                                            spawnPopup(`STOMP +${pts}`, en.x + en.w * 0.5, en.y - 6, '#ffe885');
+                                            if (en.drop) spawnPickup(en.drop, en.x + en.w * 0.5, en.y + en.h * 0.5);
+                                        } else {
+                                            spawnPopup('RIMBALZO!', en.x + en.w * 0.5, en.y - 6, '#ffd166');
+                                        }
+                                    } else if (pl.goldenTimer > 0) {
+                                        en.alive = false;
+                                        pl.score += 120;
+                                        spawnSparks(en.x + en.w * 0.5, en.y + en.h * 0.5, '#ffe885', 16);
+                                        SoundFX.correct();
+                                    } else {
+                                        hurtPlayer(pl, `P${pl.id} COLPITO! SALTA SOPRA O USA LE ARMI!`);
+                                    }
+                                }
+                            });
+
+                            for (let i = fireballs.length - 1; i >= 0; i--) {
+                                const fb = fireballs[i];
+                                if (Math.hypot((pl.x + pl.w * 0.5) - fb.x, (pl.y + pl.h * 0.5) - fb.y) < 32) {
+                                    fireballs.splice(i, 1);
+                                    hurtPlayer(pl, `P${pl.id} COLPITO DAL FUOCO!`);
+                                }
+                            }
+
+                            if (pl.x + pl.w >= treasure.x - 16) {
+                                treasure.opened = true;
+                                pl.score += 1000;
+                                spawnSparks(treasure.x + 29, treasure.y + 18, '#ffd166', 32);
+                                SoundFX.fanfare();
+                                finishTurnOrGame(true);
+                            }
+                        });
+
+                        crocs.forEach(c => {
+                            c.jawPhase += dt * 4.2;
+                            c.x = c.baseX + Math.sin(time * 1.4 + c.jawPhase * 0.25) * c.range;
+                            activePlayers.forEach(pl => {
+                                if (pl.alive && pl.y + pl.h > groundY + 12 && Math.abs(pl.x - c.x) < 42) {
+                                    hurtPlayer(pl, `P${pl.id} MORSO DI COCCODRILLO!`);
+                                }
+                            });
+                        });
+
+                        enemies.forEach(en => {
+                            if (!en.alive) return;
+                            en.phase += dt;
+                            if (en.flash > 0) en.flash = Math.max(0, en.flash - dt);
+                            en.x += en.vx * dt;
+                            if (en.x < en.minX) { en.x = en.minX; en.vx = Math.abs(en.vx); }
+                            if (en.x > en.maxX) { en.x = en.maxX; en.vx = -Math.abs(en.vx); }
+                            if (en.type === 'crow') en.y = en.baseY + Math.sin(en.phase * 3.5) * 32;
+                        });
+
+                        const lead = isCoop && p2 && p2.alive && (!p1.alive || p2.x > p1.x) ? p2 : p1;
+                        if (!dragon.defeated) {
+                            const enraged = dragon.hp <= Math.ceil(dragon.maxHp / 2);
+                            const targetDragonX = Math.max(worldLength - 680, Math.min(worldLength - 320, lead.x + 360));
+                            dragon.x += (targetDragonX - dragon.x) * dt * (enraged ? 2.1 : 1.5);
+                            dragon.wingPhase += dt * (enraged ? 11 : 8.5);
+                            if (dragon.flashTimer > 0) dragon.flashTimer = Math.max(0, dragon.flashTimer - dt);
+                            if (dragon.breathDuration > 0) dragon.breathDuration = Math.max(0, dragon.breathDuration - dt);
+
+                            if (Math.abs(dragon.x - lead.x) < 820) {
+                                dragon.swoopTimer -= dt;
+                                if (dragon.swoopTimer <= 0) { dragon.swoopTimer = enraged ? 4.2 : 6.0; dragon.swoopActive = 1.1; }
+                                if (dragon.swoopActive > 0) {
+                                    dragon.swoopActive -= dt;
+                                    dragon.y = dragon.baseY + Math.sin((1 - dragon.swoopActive / 1.1) * Math.PI) * 110;
+                                } else {
+                                    dragon.y = dragon.baseY + Math.sin(time * 2.1) * 28;
+                                }
+                                dragon.breathTimer -= dt;
+                                if (dragon.breathTimer <= 0) {
+                                    dragon.breathTimer = enraged ? 1.85 : 2.5;
+                                    dragon.breathDuration = 0.45;
+                                    SoundFX.fireball();
+                                    fireballs.push({ x: dragon.x + 8, y: dragon.y + 42, vx: enraged ? -350 : -305, vy: (lead.y - (dragon.y + 42)) * 0.35, r: 15 });
+                                    if (enraged) fireballs.push({ x: dragon.x + 8, y: dragon.y + 42, vx: -290, vy: -90, r: 13 });
+                                }
+                            }
+                        }
+
+                        for (let i = fireballs.length - 1; i >= 0; i--) {
+                            fireballs[i].x += fireballs[i].vx * dt;
+                            fireballs[i].y += fireballs[i].vy * dt;
+                            if (fireballs[i].x < cameraX - 120) fireballs.splice(i, 1);
+                        }
+
+                        updateUI();
+                    }
+
+                    for (let i = sparks.length - 1; i >= 0; i--) { sparks[i].x += sparks[i].vx * dt; sparks[i].y += sparks[i].vy * dt; sparks[i].life -= dt; if (sparks[i].life <= 0) sparks.splice(i, 1); }
+                    for (let i = swordTrails.length - 1; i >= 0; i--) { swordTrails[i].life -= dt; if (swordTrails[i].life <= 0) swordTrails.splice(i, 1); }
+                    for (let i = popups.length - 1; i >= 0; i--) { popups[i].y += popups[i].vy * dt; popups[i].life -= dt; if (popups[i].life <= 0) popups.splice(i, 1); }
+
+                    const camLead = isCoop && p2 ? ((p1.alive ? p1.x : p2.x) + (p2.alive ? p2.x : p1.x)) * 0.5 : p1.x;
+                    const targetCam = Math.max(0, Math.min(worldLength - virtualW, camLead - virtualW * 0.34));
+                    cameraX += (targetCam - cameraX) * Math.min(1, dt * 8);
+
+                    drawEnvironment(cameraX);
+                    drawMoatWater(cameraX);
+
+                    ctx.save(); ctx.translate(-cameraX, 0);
+
+                    bannerPositions.forEach((bx, idx) => {
+                        ctx.fillStyle = '#4a3525'; ctx.fillRect(bx, groundY - 120, 6, 120);
+                        const wave = Math.sin(time * 4 + idx) * 6;
+                        ctx.fillStyle = idx % 2 === 0 ? '#a82222' : '#c88d1e';
+                        ctx.beginPath(); ctx.moveTo(bx + 6, groundY - 118); ctx.lineTo(bx + 44, groundY - 108 + wave); ctx.lineTo(bx + 6, groundY - 82); ctx.closePath(); ctx.fill();
+                    });
+
+                    torchPositions.forEach((tx, idx) => {
+                        ctx.fillStyle = '#3b2514'; ctx.fillRect(tx - 4, groundY - 52, 8, 52);
+                        const flick = Math.sin(time * 16 + idx * 2.1) * 3.5;
+                        const glow = ctx.createRadialGradient(tx, groundY - 58, 2, tx, groundY - 58, 34);
+                        glow.addColorStop(0, 'rgba(255, 240, 150, 0.95)'); glow.addColorStop(0.45, 'rgba(255, 130, 20, 0.45)'); glow.addColorStop(1, 'rgba(255, 90, 0, 0)');
+                        ctx.fillStyle = glow; ctx.beginPath(); ctx.arc(tx, groundY - 58, 34, 0, Math.PI * 2); ctx.fill();
+                        ctx.fillStyle = '#ffd166'; ctx.beginPath(); ctx.ellipse(tx, groundY - 58, 6, 10 + flick * 0.4, 0, 0, Math.PI * 2); ctx.fill();
+                    });
+
+                    const woodGrad = ctx.createLinearGradient(0, groundY, 0, groundY + 24);
+                    woodGrad.addColorStop(0, '#9e6836'); woodGrad.addColorStop(0.65, '#6e431f'); woodGrad.addColorStop(1, '#3b210d');
+                    ctx.fillStyle = woodGrad; ctx.strokeStyle = '#291507'; ctx.lineWidth = 3;
+                    let curX = 0;
+                    gaps.forEach(g => { ctx.fillRect(curX, groundY, g.x - curX, 24); ctx.strokeRect(curX, groundY, g.x - curX, 24); curX = g.x + g.w; });
+                    ctx.fillRect(curX, groundY, worldLength - curX, 24); ctx.strokeRect(curX, groundY, worldLength - curX, 24);
+
+                    platforms.forEach(platform => {
+                        const pGrad = ctx.createLinearGradient(0, platform.y, 0, platform.y + platform.h);
+                        pGrad.addColorStop(0, platform.type === 'moving' ? '#c99438' : '#9c9286');
+                        pGrad.addColorStop(1, platform.type === 'moving' ? '#6e4b16' : '#524b44');
+                        ctx.fillStyle = pGrad; ctx.fillRect(platform.x, platform.y, platform.w, platform.h);
+                        ctx.strokeStyle = platform.type === 'moving' ? '#ffe066' : '#2e2924'; ctx.lineWidth = 2.5; ctx.strokeRect(platform.x, platform.y, platform.w, platform.h);
+                    });
+
+                    crocs.forEach(drawCrocodile);
+
+                    barricades.forEach(b => {
+                        if (!b.broken) {
+                            const by = groundY - b.h;
+                            ctx.fillStyle = '#8d5524'; ctx.fillRect(b.x, by, b.w, b.h);
+                            ctx.strokeStyle = '#e5b342'; ctx.lineWidth = 2.2; ctx.strokeRect(b.x, by, b.w, b.h);
+                        }
+                    });
+
+                    coins.forEach(c => {
+                        if (!c.collected) {
+                            const bob = Math.sin(time * 4 + c.phase) * 5;
+                            ctx.fillStyle = '#ffd166'; ctx.beginPath(); ctx.arc(c.x, c.y + bob, c.r, 0, Math.PI * 2); ctx.fill();
+                            ctx.strokeStyle = '#8c5a00'; ctx.lineWidth = 2.5; ctx.stroke();
+                        }
+                    });
+
+                    const pickupIcons = { potion: '❤️', shield: '🛡️', wings: '🪽', golden: '✨', lance: '🔱', axe: '🪓' };
+                    pickups.forEach(pk => {
+                        if (!pk.collected) {
+                            const bob = Math.sin(time * 4.5 + pk.phase) * 6;
+                            ctx.font = 'bold 22px Verdana'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+                            ctx.fillText(pickupIcons[pk.type] || '⭐', pk.x, pk.y + bob);
+                            ctx.textAlign = 'start'; ctx.textBaseline = 'alphabetic';
+                        }
+                    });
+
+                    enemies.forEach(drawEnemy);
+
+                    swordTrails.forEach(tr => {
+                        ctx.save(); ctx.globalAlpha = Math.max(0, tr.life / tr.maxLife) * 0.78;
+                        ctx.translate(tr.x, tr.y); ctx.scale(tr.facing, 1);
+                        ctx.strokeStyle = tr.golden ? '#ffe866' : '#fff5b8'; ctx.lineWidth = tr.weapon === 'axe' ? 12 : 8;
+                        ctx.beginPath();
+                        if (tr.weapon === 'lance') { ctx.moveTo(10, 0); ctx.lineTo(tr.reach + 14, 0); }
+                        else { ctx.arc(10, 0, tr.reach * 0.82, -0.85, 0.85); }
+                        ctx.stroke(); ctx.restore();
+                    });
+
+                    fireballs.forEach(fb => {
+                        const grad = ctx.createRadialGradient(fb.x, fb.y, 2, fb.x, fb.y, fb.r + 12);
+                        grad.addColorStop(0, '#ffffff'); grad.addColorStop(0.35, '#fff380'); grad.addColorStop(0.7, '#ff6d00'); grad.addColorStop(1, 'rgba(217, 4, 41, 0)');
+                        ctx.fillStyle = grad; ctx.beginPath(); ctx.arc(fb.x, fb.y, fb.r + 12, 0, Math.PI * 2); ctx.fill();
+                    });
+
+                    ctx.fillStyle = treasure.opened ? '#ffe26a' : '#b87d14';
+                    ctx.fillRect(treasure.x, treasure.y, 58, 46);
+                    ctx.strokeStyle = '#3b2511'; ctx.lineWidth = 3; ctx.strokeRect(treasure.x, treasure.y, 58, 46);
+
+                    drawDragon(dragon);
+                    players.forEach(drawKnight);
+
+                    sparks.forEach(sp => { ctx.globalAlpha = Math.max(0, sp.life / sp.maxLife); ctx.fillStyle = sp.color; ctx.fillRect(sp.x, sp.y, sp.size, sp.size); });
+                    ctx.globalAlpha = 1;
+
+                    popups.forEach(pop => { ctx.globalAlpha = Math.max(0, pop.life / pop.maxLife); ctx.font = 'bold 14px Verdana'; ctx.textAlign = 'center'; ctx.fillStyle = pop.color; ctx.fillText(pop.text, pop.x, pop.y); });
+                    ctx.globalAlpha = 1; ctx.textAlign = 'start';
+
+                    ctx.restore();
+
+                    if (awaitingTurn2Start) {
+                        ctx.fillStyle = 'rgba(0,0,0,0.78)';
+                        ctx.fillRect(150, 115, 660, 165);
+                        ctx.fillStyle = '#ffd166'; ctx.font = 'bold 26px Verdana'; ctx.textAlign = 'center';
+                        ctx.fillText(`PUNTEGGIO GIOCATORE 1: ${turnResults[0]?.score ?? 0}`, 480, 172);
+                        ctx.fillStyle = '#fff8e7'; ctx.font = 'bold 19px Verdana';
+                        ctx.fillText('PREMI "AVVIA PARTITA GIOCATORE 2" QUI SOTTO', 480, 224);
+                        ctx.textAlign = 'start';
+                    } else if (gameOver || won) {
+                        ctx.fillStyle = 'rgba(0,0,0,0.78)';
+                        ctx.fillRect(140, 100, 680, 195);
+                        ctx.fillStyle = won ? '#ffd166' : '#ff6b6b';
+                        ctx.font = 'bold 28px Verdana'; ctx.textAlign = 'center';
+                        if (isTurns) {
+                            const s1 = turnResults[0]?.score ?? 0;
+                            const s2 = turnResults[1]?.score ?? p1.score;
+                            const winnerText = s1 > s2 ? 'VINCE GIOCATORE 1!' : (s2 > s1 ? 'VINCE GIOCATORE 2!' : 'PAREGGIO REALE!');
+                            ctx.fillText(winnerText, 480, 152);
+                            ctx.fillStyle = '#fff8e7'; ctx.font = 'bold 20px Verdana';
+                            ctx.fillText(`CONFRONTO: P1 ${s1}  VS  P2 ${s2}`, 480, 204);
+                            ctx.fillText(won ? 'TESORO CONQUISTATO!' : 'PREMI RICOMINCIA PER NUOVA SFIDA', 480, 248);
+                        } else if (isCoop && p2) {
+                            const winnerText = p1.score > p2.score ? 'MIGLIOR CAVALIERE: P1!' : (p2.score > p1.score ? 'MIGLIOR CAVALIERE: P2!' : 'PARITÀ!');
+                            ctx.fillText(won ? 'VITTORIA! TESORO CONQUISTATO!' : 'SCONFITTA! RIPROVA L\'ASSALTO', 480, 152);
+                            ctx.fillStyle = '#fff8e7'; ctx.font = 'bold 20px Verdana';
+                            ctx.fillText(`P1: ${p1.score}  |  P2: ${p2.score}  —  ${winnerText}`, 480, 212);
+                        } else {
+                            ctx.fillText(won ? 'VITTORIA! TESORO CONQUISTATO!' : 'SCONFITTA! RIPROVA L\'ASSALTO', 480, 168);
+                            ctx.fillStyle = '#fff8e7'; ctx.font = 'bold 20px Verdana';
+                            ctx.fillText(`PUNTEGGIO FINALE: ${p1.score}`, 480, 218);
+                        }
+                        ctx.textAlign = 'start';
+                    }
+
+                    ctx.restore();
+                    this.arcadeLoopId = requestAnimationFrame(loop);
+                };
+                this.arcadeLoopId = requestAnimationFrame(loop);
+            }
+        };
+
+        window.onload = () => app.init();
+    </script>
+</body>
+</html>
